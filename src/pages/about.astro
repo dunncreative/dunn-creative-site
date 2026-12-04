@@ -1,0 +1,33 @@
+---
+// About (brief section 6): full buyer sentence. Career timeline with real titles.
+// Wyoming photography hero. Closing CTA.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClosingCTA from "../components/ClosingCTA.astro";
+import ContentSlot from "../components/ContentSlot.astro";
+import ImageSlot from "../components/ImageSlot.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="About" description={site.buyerSentence} noindex>
+  <section class="hero hero--compact" aria-labelledby="about-heading">
+    <div class="container">
+      <h1 id="about-heading">About</h1>
+      <p class="lede buyer-sentence">{site.buyerSentence}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <ImageSlot id="about-hero" alt="TODO: alt text for Wyoming photography hero" ratio="wide" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="timeline-heading">
+    <div class="container">
+      <h2 id="timeline-heading">Career timeline</h2>
+      <ContentSlot id="about-timeline" needs="Career timeline with real titles." />
+    </div>
+  </section>
+
+  <ClosingCTA />
+</BaseLayout>

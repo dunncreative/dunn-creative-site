@@ -1,0 +1,71 @@
+---
+// Area pages (brief section 6): six offer cards. How AI helps line. Case-study hero.
+// How to buy it panel. FAQ. No “To come” chips.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClosingCTA from "../../components/ClosingCTA.astro";
+import ContentSlot from "../../components/ContentSlot.astro";
+import ImageSlot from "../../components/ImageSlot.astro";
+import { areas } from "../../data/areas";
+import { site } from "../../data/site";
+
+export function getStaticPaths() {
+  return areas.map((area) => ({ params: { area: area.slug }, props: { area } }));
+}
+
+const { area } = Astro.props;
+const offerSlots = [1, 2, 3, 4, 5, 6];
+---
+
+<BaseLayout title={area.name} description={area.oneLine} noindex>
+  <section class="hero hero--compact" aria-labelledby="area-heading">
+    <div class="container">
+      <h1 id="area-heading">{area.name}</h1>
+      <p class="lede">{area.oneLine}</p>
+    </div>
+  </section>
+
+  <!-- Case-study hero -->
+  <section class="section" aria-labelledby="case-heading">
+    <div class="container">
+      <a class="case-hero" href={`/work/${area.proof.projectSlug}/`}>
+        <ImageSlot id={`${area.slug}-case-hero`} alt={`TODO: alt text for ${area.proof.name} case-study hero`} ratio="wide" />
+        <span class="case-hero__label" id="case-heading">{area.proof.name}</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- Six offer cards -->
+  <section class="section" aria-labelledby="offers-heading">
+    <div class="container">
+      <h2 id="offers-heading" class="visually-hidden">Offers</h2>
+      <div class:list={["card-grid", "card-grid--3", { "dev-only": !import.meta.env.DEV }]}>
+        {
+          offerSlots.map((n) => (
+            <article class="card offer-card">
+              <ContentSlot id={`${area.slug}-offer-${n}`} needs={`Offer card ${n} of 6: title, line and Includes capsules.`} />
+            </article>
+          ))
+        }
+      </div>
+      <p class="ai-helps"><span class="ai-helps__label">How AI helps here:</span> {area.howAiHelps}</p>
+    </div>
+  </section>
+
+  <!-- How to buy it panel (black band) -->
+  <section class="band band--dark" aria-labelledby="buy-heading">
+    <div class="container buy-panel">
+      <h2 id="buy-heading">How to buy it</h2>
+      <p class="buy-panel__offer">{area.buyItAs}</p>
+      <p class="actions"><a class="button" href={area.buyHref}>{site.cta.sprints}</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="container">
+      <h2 id="faq-heading">FAQ</h2>
+      <ContentSlot id={`${area.slug}-faq`} needs="FAQ questions and answers for this area." />
+    </div>
+  </section>
+
+  <ClosingCTA />
+</BaseLayout>

@@ -1,0 +1,32 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClosingCTA from "../../components/ClosingCTA.astro";
+import ImageSlot from "../../components/ImageSlot.astro";
+import { projects } from "../../data/projects";
+---
+
+<BaseLayout title="Work" noindex>
+  <section class="hero hero--compact" aria-labelledby="work-heading">
+    <div class="container">
+      <h1 id="work-heading">Work</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container">
+      <ul class="work-grid">
+        {
+          projects.map((project) => (
+            <li>
+              <a class="work-card" href={`/work/${project.slug}/`}>
+                <ImageSlot id={`work-${project.slug}`} alt={`TODO: alt text for ${project.name} image`} />
+                <span class="work-card__name">{project.name}</span>
+                <span class="work-card__area">{project.areaName}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+  <ClosingCTA />
+</BaseLayout>

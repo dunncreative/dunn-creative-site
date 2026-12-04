@@ -1,0 +1,18 @@
+---
+/** Neutral grey panel standing in for real photography (brief: real photography on sales pages). */
+interface Props {
+  id: string;
+  /** TODO alt text describing the real photo once supplied. */
+  alt: string;
+  ratio?: "wide" | "landscape" | "portrait" | "square";
+}
+const { id, alt, ratio = "landscape" } = Astro.props;
+---
+
+<div
+  class:list={["image-slot", `image-slot--${ratio}`]}
+  aria-hidden="true"
+  data-image-slot={id}
+>
+  <Fragment set:html={`<!-- IMAGE SLOT [${id}] alt TODO: ${alt} -->`} />
+</div>

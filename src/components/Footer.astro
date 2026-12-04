@@ -1,0 +1,17 @@
+---
+import { footerLinks, site } from "../data/site";
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div>
+      <p class="footer-line">{site.footerLine}</p>
+      <p class="footer-copy">&copy; 2026 {site.name}</p>
+    </div>
+    <nav aria-label="Footer">
+      <ul>
+        {footerLinks.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+      </ul>
+    </nav>
+  </div>
+</footer>

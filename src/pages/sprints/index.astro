@@ -1,0 +1,29 @@
+---
+// Sprints index: seven offers in brief order. Main way to buy.
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClosingCTA from "../../components/ClosingCTA.astro";
+import SprintCard from "../../components/SprintCard.astro";
+import { sprints } from "../../data/sprints";
+import { site } from "../../data/site";
+---
+
+<BaseLayout title="Sprints" description={site.priceLine} noindex>
+  <section class="hero hero--compact" aria-labelledby="sprints-heading">
+    <div class="container">
+      <h1 id="sprints-heading">Sprints</h1>
+      <p class="price-line">{site.priceLine}</p>
+      <p class="actions"><a class="button" href="/contact/">{site.cta.sprints}</a></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="offers-heading">
+    <div class="container">
+      <h2 id="offers-heading" class="visually-hidden">Sprint offers</h2>
+      <div class="card-grid card-grid--3">
+        {sprints.map((sprint, index) => <SprintCard sprint={sprint} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  <ClosingCTA />
+</BaseLayout>

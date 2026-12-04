@@ -1,0 +1,17 @@
+---
+import SprintPage from "../../components/SprintPage.astro";
+import { getSprint } from "../../data/sprints";
+
+const sprint = getSprint("brand-sprint");
+---
+
+<!-- Brand Sprint: only the locked summary is available. Other template sections are content slots. -->
+<SprintPage
+  sprint={sprint}
+  timeline={[
+    { when: "Day 3", what: "Two directions" },
+    { when: "Day 10", what: "Finished identity" },
+  ]}
+  proof={{ name: "Ironwood Homes", href: "/work/ironwood-homes/" }}
+  noindex
+/>

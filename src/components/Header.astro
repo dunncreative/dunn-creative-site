@@ -1,0 +1,25 @@
+---
+import { nav } from "../data/site";
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => path === href || path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="/">Dunn Creative</a>
+    <nav class="site-nav" aria-label="Primary">
+      <ul>
+        {
+          nav.map((item) => (
+            <li>
+              <a href={item.href} aria-current={isCurrent(item.href) ? "page" : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+        <li><a class="button" href="/contact/">Let’s talk</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

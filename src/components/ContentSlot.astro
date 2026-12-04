@@ -1,0 +1,23 @@
+---
+/**
+ * Marks content that is missing and must come from Freeman.
+ * Renders an HTML comment always, and a visible note only in `astro dev`.
+ * Production output stays empty; pages using slots must be noindex until filled.
+ * Every slot id is listed in docs/CONTENT-NEEDED.md.
+ */
+interface Props {
+  id: string;
+  needs: string;
+}
+const { id, needs } = Astro.props;
+const isDev = import.meta.env.DEV;
+---
+
+<Fragment set:html={`<!-- CONTENT SLOT [${id}]: ${needs} -->`} />
+{
+  isDev && (
+    <p class="content-slot" data-content-slot={id}>
+      <strong>Content needed:</strong> {needs}
+    </p>
+  )
+}

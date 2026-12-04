@@ -1,0 +1,25 @@
+---
+import SprintPage from "../../components/SprintPage.astro";
+import { getSprint } from "../../data/sprints";
+import { site } from "../../data/site";
+
+const sprint = getSprint("ai-workflow-sprint");
+---
+
+<!-- AI Workflow Sprint locked details (brief section 4) -->
+<SprintPage
+  sprint={sprint}
+  deliverables={[
+    {
+      items: [
+        "Up to three output types from the standard eight-category library.",
+        "One-page decision-rules document + timeline.",
+        "One pipeline tested on a real asset.",
+        "90-minute recorded training.",
+      ],
+    },
+  ]}
+  proof={{ name: "Client Zero (Lab note)", href: "/lab/" }}
+  dataLine={site.aiDataLine}
+  noindex
+/>

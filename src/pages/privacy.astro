@@ -1,0 +1,20 @@
+---
+// Privacy (brief section 6): short, approved, real text.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClosingCTA from "../components/ClosingCTA.astro";
+import ContentSlot from "../components/ContentSlot.astro";
+---
+
+<BaseLayout title="Privacy" noindex>
+  <section class="hero hero--compact" aria-labelledby="privacy-heading">
+    <div class="container">
+      <h1 id="privacy-heading">Privacy</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <ContentSlot id="privacy-body" needs="Approved Privacy text." />
+    </div>
+  </section>
+  <ClosingCTA />
+</BaseLayout>

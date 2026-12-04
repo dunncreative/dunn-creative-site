@@ -1,0 +1,12 @@
+---
+import type { Area } from "../data/areas";
+interface Props {
+  area: Area;
+}
+const { area } = Astro.props;
+---
+
+<article class="card area-card">
+  <h3 class="card__title"><a href={`/services/${area.slug}/`}>{area.name}</a></h3>
+  <p class="card__text">{area.oneLine}</p>
+</article>

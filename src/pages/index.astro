@@ -1,0 +1,82 @@
+---
+// Home (brief section 6): short hero line + real work hero. Four-row What we do.
+// Selected work. How to work with us (dark). Founder band. Closing CTA.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClosingCTA from "../components/ClosingCTA.astro";
+import ContentSlot from "../components/ContentSlot.astro";
+import ImageSlot from "../components/ImageSlot.astro";
+import { areas } from "../data/areas";
+import { projects } from "../data/projects";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="Dunn Creative" description={site.homeHeroLine} noindex>
+  <section class="hero" aria-labelledby="hero-heading">
+    <div class="container">
+      <h1 id="hero-heading">
+        <span>{site.homeHeadline[0]}</span>
+        <span>{site.homeHeadline[1]}</span>
+      </h1>
+      <p class="lede">{site.homeHeroLine}</p>
+      <p class="actions">
+        <a class="button" href="/contact/">{site.cta.primary}</a>
+        <a href="/contact/">{site.cta.secondary}</a>
+      </p>
+      <ImageSlot id="home-hero" alt="TODO: alt text for real work hero frame" ratio="wide" />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="what-we-do-heading">
+    <div class="container">
+      <h2 id="what-we-do-heading">What we do</h2>
+      <ol class="rows">
+        {
+          areas.map((area, i) => (
+            <li class="row">
+              <span class="row__number">{String(i + 1).padStart(2, "0")}</span>
+              <h3 class="row__title"><a href={`/services/${area.slug}/`}>{area.name}</a></h3>
+              <p class="row__text">{area.oneLine}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="selected-work-heading">
+    <div class="container">
+      <h2 id="selected-work-heading">Selected work</h2>
+      <ul class="work-grid">
+        {
+          projects.map((project) => (
+            <li>
+              <a class="work-card" href={`/work/${project.slug}/`}>
+                <ImageSlot id={`home-work-${project.slug}`} alt={`TODO: alt text for ${project.name} image`} />
+                <span class="work-card__name">{project.name}</span>
+                <span class="work-card__area">{project.areaName}</span>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="band band--dark" aria-labelledby="how-heading">
+    <div class="container">
+      <h2 id="how-heading">How to work with us</h2>
+      <p>{site.priceLine}</p>
+      <ContentSlot id="home-how-to-work" needs="How to work with us: process steps for the dark band." />
+      <p class="actions"><a class="button" href="/sprints/">{site.cta.sprints}</a></p>
+    </div>
+  </section>
+
+  <!-- Founder band: the only place the founder line appears (brief section 1) -->
+  <section class="section founder-band" aria-label="Founder">
+    <div class="container">
+      <p class="founder-line">{site.founderLine}</p>
+    </div>
+  </section>
+
+  <ClosingCTA />
+</BaseLayout>

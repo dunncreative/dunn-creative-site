@@ -1,0 +1,88 @@
+---
+// Contact (brief section 6): working Netlify Form. Locked chips. Budget question.
+// Audit card. Reply-within-one-business-day line.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClosingCTA from "../components/ClosingCTA.astro";
+import ContentSlot from "../components/ContentSlot.astro";
+import { sprints } from "../data/sprints";
+import { site } from "../data/site";
+
+const audit = sprints.find((s) => s.slug === "audit")!;
+---
+
+<BaseLayout title="Contact" description={site.closingCta} noindex>
+  <section class="hero hero--compact" aria-labelledby="contact-heading">
+    <div class="container">
+      <h1 id="contact-heading">Let’s talk</h1>
+      <ContentSlot id="contact-reply-line" needs="Reply-within-one-business-day line (wording to be confirmed)." />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container contact-grid">
+      <form
+        id="contact-form"
+        class="contact-form"
+        name="contact"
+        method="POST"
+        action="/contact/?sent=1"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+      >
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="honeypot" hidden>
+          <label>Don’t fill this out if you’re human: <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
+        </p>
+
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" name="name" type="text" autocomplete="name" required />
+        </div>
+        <div class="field">
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <fieldset class="field">
+          <legend>What can we help with?</legend>
+          <div class="chips">
+            {
+              site.contactChips.map((chip, i) => (
+                <label class="chip">
+                  <input type="checkbox" name="interest" value={chip} id={`chip-${i}`} />
+                  <span>{chip}</span>
+                </label>
+              ))
+            }
+          </div>
+        </fieldset>
+
+        <!-- Budget question: ranges pending from Freeman (brief section 8).
+             In production the field is not rendered until the ranges exist. -->
+        <div class:list={["field", { "dev-only": !import.meta.env.DEV }]}>
+          <label for="budget">Budget</label>
+          <select id="budget" name="budget" disabled>
+            <option value="">—</option>
+          </select>
+          <ContentSlot id="contact-budget" needs="Budget ranges for the budget question." />
+        </div>
+
+        <div class="field">
+          <label for="message">Project details</label>
+          <textarea id="message" name="message" rows="6"></textarea>
+        </div>
+
+        <p class="actions"><button class="button" type="submit">{site.cta.primary}</button></p>
+      </form>
+
+      <aside class="card audit-card" aria-labelledby="audit-heading">
+        <h2 id="audit-heading">{audit.name}</h2>
+        <p class="card__meta">{audit.duration}</p>
+        <p>{audit.summary}</p>
+        <ContentSlot id="contact-audit-wording" needs="Confirmation of audit wording." />
+        <p class="actions"><a class="button" href="#contact-form">{site.cta.secondary}</a></p>
+      </aside>
+    </div>
+  </section>
+  <ClosingCTA />
+</BaseLayout>
