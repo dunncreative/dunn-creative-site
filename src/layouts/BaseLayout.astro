@@ -14,7 +14,8 @@ interface Props {
 
 const { title, description, noindex = false, omitCanonical = false } = Astro.props;
 const siteName = "Dunn Creative";
-const fullTitle = title === siteName ? title : `${title} — ${siteName}`;
+const fullTitle =
+  title === siteName || title.startsWith(`${siteName} ·`) ? title : `${title} — ${siteName}`;
 
 // Canonical from Astro.site when configured; otherwise a root-relative path.
 const pathname = Astro.url.pathname.endsWith("/")

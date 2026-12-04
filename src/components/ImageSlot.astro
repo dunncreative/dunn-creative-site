@@ -1,18 +1,20 @@
 ---
-/** Neutral grey panel standing in for real photography (brief: real photography on sales pages). */
+/**
+ * Neutral grey placeholder image. Shown in every build until real photography is supplied
+ * (must be replaced before launch; see docs/CONTENT-NEEDED.md).
+ */
 interface Props {
   id: string;
-  /** TODO alt text describing the real photo once supplied. */
-  alt: string;
-  ratio?: "wide" | "landscape" | "portrait" | "square";
+  ratio?: "wide" | "landscape" | "portrait" | "square" | "logo";
 }
-const { id, alt, ratio = "landscape" } = Astro.props;
+const { id, ratio = "landscape" } = Astro.props;
 ---
 
 <div
   class:list={["image-slot", `image-slot--${ratio}`]}
-  aria-hidden="true"
+  role="img"
+  aria-label="Placeholder image"
   data-image-slot={id}
 >
-  <Fragment set:html={`<!-- IMAGE SLOT [${id}] alt TODO: ${alt} -->`} />
+  <Fragment set:html={`<!-- IMAGE PLACEHOLDER [${id}] -->`} />
 </div>

@@ -1,12 +1,33 @@
 ---
-// Services hub (brief section 6): locked headline and supporting line. Four cards.
-// “For teams” line. Five-question FAQ. Buyer sentence (About and Services hub).
+// Services hub (Page Content Structure, section 3): locked headline and supporting line,
+// four area cards with “Buy it as” and “See it in”, For teams line, five-question FAQ,
+// closing CTA.
 import BaseLayout from "../../layouts/BaseLayout.astro";
-import AreaCard from "../../components/AreaCard.astro";
 import ClosingCTA from "../../components/ClosingCTA.astro";
 import ContentSlot from "../../components/ContentSlot.astro";
 import { areas } from "../../data/areas";
 import { site } from "../../data/site";
+import { projectForArea } from "../../data/projects";
+
+// Five FAQ topics as listed in the Page Content Structure, section 3.
+// Question labels are the topics as listed in the doc (not phrased as full questions).
+// Answers only where the locked docs supply facts.
+const isDev = import.meta.env.DEV;
+const faqs: { id: string; question: string; answer?: string; needs?: string }[] = [
+  { id: "cost", question: "Cost", answer: site.priceLine },
+  { id: "timeline", question: "Timeline", needs: "Timeline question wording and answer." },
+  { id: "who", question: "Who does the work?", needs: "Who does the work: question wording and answer." },
+  {
+    id: "ai",
+    question: "How AI is used",
+    needs: "How AI is used: question wording and answer (the four area “How AI helps” lines differ; pick one approved line).",
+  },
+  {
+    id: "remote",
+    question: "Working remotely",
+    needs: "Working remotely: question wording and answer.",
+  },
+];
 ---
 
 <BaseLayout title="Services" description={site.servicesHub.supporting} noindex>
@@ -21,7 +42,24 @@ import { site } from "../../data/site";
     <div class="container">
       <h2 id="areas-heading" class="visually-hidden">Service areas</h2>
       <div class="card-grid card-grid--2">
-        {areas.map((area) => <AreaCard area={area} />)}
+        {
+          areas.map((area) => (
+            <article class="card area-card">
+              <h3 class="card__title"><a href={`/services/${area.slug}/`}>{area.name}</a></h3>
+              <p class="card__text">{area.oneLine}</p>
+              <dl class="card-meta">
+                <div>
+                  <dt>Buy it as</dt>
+                  <dd>{area.buyItAs}</dd>
+                </div>
+                <div>
+                  <dt>See it in</dt>
+                  <dd><a href={`/work/${projectForArea(area.slug).slug}/`}>{projectForArea(area.slug).name}</a></dd>
+                </div>
+              </dl>
+            </article>
+          ))
+        }
       </div>
       <p class="for-teams">
         <a href="/sprints/ai-workflow-sprint/">{site.servicesHub.forTeams}</a>
@@ -29,6 +67,7 @@ import { site } from "../../data/site";
     </div>
   </section>
 
+  <!-- Buyer sentence: locked for About and Services hub (brief v07, section 1) -->
   <section class="section" aria-labelledby="who-heading">
     <div class="container">
       <h2 id="who-heading" class="visually-hidden">Who we work with</h2>
@@ -39,13 +78,16 @@ import { site } from "../../data/site";
   <section class="section" aria-labelledby="faq-heading">
     <div class="container">
       <h2 id="faq-heading">FAQ</h2>
-      {
-        [1, 2, 3, 4, 5].map((n) => (
-          <div class="faq-item">
-            <ContentSlot id={`services-hub-faq-${n}`} needs={`FAQ question ${n} of 5, with answer.`} />
-          </div>
-        ))
-      }
+      <div class="faq-list">
+        {
+          faqs.map((faq) => (
+            <details class:list={["faq-item", { "dev-only": !faq.answer && !isDev }]}>
+              <summary>{faq.question}</summary>
+              {faq.answer ? <p>{faq.answer}</p> : <ContentSlot id={`services-hub-faq-${faq.id}`} needs={faq.needs ?? "Answer."} />}
+            </details>
+          ))
+        }
+      </div>
     </div>
   </section>
 

@@ -1,31 +1,48 @@
 ---
-// About (brief section 6): full buyer sentence. Career timeline with real titles.
-// Wyoming photography hero. Closing CTA.
+// About (Page Content Structure, section 7): real Wyoming photography hero, full buyer
+// sentence, career timeline with real titles, one line on specialists, founder details,
+// closing CTA. Founder line allowed here.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClosingCTA from "../components/ClosingCTA.astro";
 import ContentSlot from "../components/ContentSlot.astro";
 import ImageSlot from "../components/ImageSlot.astro";
 import { site } from "../data/site";
+
+const isDev = import.meta.env.DEV;
 ---
 
 <BaseLayout title="About" description={site.buyerSentence} noindex>
   <section class="hero hero--compact" aria-labelledby="about-heading">
     <div class="container">
       <h1 id="about-heading">About</h1>
+      <ImageSlot id="about-hero" ratio="wide" />
       <p class="lede buyer-sentence">{site.buyerSentence}</p>
     </div>
   </section>
 
-  <section class="section">
+  <section class:list={["section", { "dev-only": !isDev }]} aria-labelledby="timeline-heading">
     <div class="container">
-      <ImageSlot id="about-hero" alt="TODO: alt text for Wyoming photography hero" ratio="wide" />
+      <h2 id="timeline-heading">Career timeline</h2>
+      <ContentSlot id="about-timeline" needs="Career timeline with real titles and years." />
     </div>
   </section>
 
-  <section class="section" aria-labelledby="timeline-heading">
+  <section class:list={["section", { "dev-only": !isDev }]} aria-labelledby="specialists-heading">
     <div class="container">
-      <h2 id="timeline-heading">Career timeline</h2>
-      <ContentSlot id="about-timeline" needs="Career timeline with real titles." />
+      <h2 id="specialists-heading" class="visually-hidden">Specialists</h2>
+      <ContentSlot id="about-specialists" needs="One line on specialists." />
+    </div>
+  </section>
+
+  <!-- Founder details -->
+  <section class="section founder-band" aria-labelledby="founder-heading">
+    <div class="container founder-band__grid">
+      <ImageSlot id="about-founder-photo" ratio="portrait" />
+      <div>
+        <h2 id="founder-heading" class="visually-hidden">Founder</h2>
+        <p class="founder-line">{site.founderLine}</p>
+        <ContentSlot id="about-founder-credits" needs="Founder details and credits." />
+      </div>
     </div>
   </section>
 

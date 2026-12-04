@@ -19,7 +19,7 @@ import ContentSlot from "./ContentSlot.astro";
 import ImageSlot from "./ImageSlot.astro";
 import SprintCard from "./SprintCard.astro";
 import { site } from "../data/site";
-import { sprints, type Sprint } from "../data/sprints";
+import { sprints, startHref, type Sprint } from "../data/sprints";
 
 export interface DeliverableGroup {
   title?: string;
@@ -66,6 +66,7 @@ const others = sprints
   .map((s, i) => ({ sprint: s, index: i }))
   .filter(({ sprint: s }) => s.slug !== sprint.slug);
 const prefix = sprint.slug;
+const isDev = import.meta.env.DEV;
 ---
 
 <BaseLayout title={sprint.name} description={`${sprint.duration}. ${sprint.summary}`} noindex={noindex}>
@@ -79,16 +80,16 @@ const prefix = sprint.slug;
         {!heroOutcome && <p class="lede">{sprint.summary}</p>}
         <p class="price-line">{site.priceLine}</p>
         <p class="actions">
-          <a class="button" href="/contact/">{site.cta.sprints}</a>
-          <a href="/contact/">{site.cta.secondary}</a>
+          <a class="button" href={startHref(sprint.slug)}>{site.cta.sprints}</a>
+          <a href={startHref("audit")}>{site.cta.secondary}</a>
         </p>
       </div>
-      <ImageSlot id={`${prefix}-hero`} alt={`TODO: alt text for ${sprint.name} hero image`} ratio="landscape" />
+      <ImageSlot id={`${prefix}-hero`} ratio="landscape" />
     </div>
   </section>
 
   <!-- 2. What you walk away with -->
-  <section class="section" aria-labelledby="walkaway-heading">
+  <section class:list={["section", { "dev-only": deliverables.length === 0 && !isDev }]} aria-labelledby="walkaway-heading">
     <div class="container">
       <h2 id="walkaway-heading">What you walk away with</h2>
       {
@@ -134,7 +135,7 @@ const prefix = sprint.slug;
   }
 
   <!-- 4. How it runs -->
-  <section class="band band--dark" aria-labelledby="runs-heading">
+  <section class:list={["band", "band--dark", { "dev-only": timeline.length === 0 && !isDev }]} aria-labelledby="runs-heading">
     <div class="container">
       <h2 id="runs-heading">How it runs</h2>
       {
@@ -166,12 +167,13 @@ const prefix = sprint.slug;
           </p>
         ) : null
       }
-      <ContentSlot id={`${prefix}-proof`} needs="Proof: case-study details, year + role, outcome lines or quotes." />
+      <!-- Placeholder proof content (lorem ipsum) until real proof is supplied. -->
+      <p class="proof-placeholder">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
     </div>
   </section>
 
   <!-- 6. Is it right for you? -->
-  <section class="section" aria-labelledby="fit-heading">
+  <section class:list={["section", { "dev-only": !isDev }]} aria-labelledby="fit-heading">
     <div class="container">
       <h2 id="fit-heading">Is it right for you?</h2>
       <div class="two-col">

@@ -1,21 +1,31 @@
 ---
-// How we use AI (brief section 6): short, approved, real text. Use locked data line.
+// How we use AI (Page Content Structure, section 9): short page with the four given points,
+// including the locked data line from brief v07.
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClosingCTA from "../components/ClosingCTA.astro";
-import ContentSlot from "../components/ContentSlot.astro";
 import { site } from "../data/site";
 ---
 
-<BaseLayout title="How we use AI" noindex>
+<BaseLayout title="How we use AI" description={site.aiDataLine}>
   <section class="hero hero--compact" aria-labelledby="ai-heading">
     <div class="container">
       <h1 id="ai-heading">How we use AI</h1>
-      <p class="lede data-line">{site.aiDataLine}</p>
     </div>
   </section>
   <section class="section">
-    <div class="container prose">
-      <ContentSlot id="how-we-use-ai-body" needs="Short, approved text for How we use AI." />
+    <div class="container">
+      <ol class="points">
+        {site.howWeUseAi.map((point, i) => (
+          <li class="point">
+            <span class="point__number">{String(i + 1).padStart(2, "0")}</span>
+            <p>{point}</p>
+          </li>
+        ))}
+        <li class="point">
+          <span class="point__number">04</span>
+          <p>{site.aiDataLine}</p>
+        </li>
+      </ol>
     </div>
   </section>
   <ClosingCTA />

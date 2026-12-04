@@ -162,4 +162,3 @@ Assets must be moved out of /explore/ before those paths are removed.
 
 **Status:** Ready for build.  
 This brief is the single source of truth. Agents and developers should follow it unless Freeman explicitly changes a Locked item.
-file_path="/workspace/artifacts/Website-Master-Brief-v07-Dunn-Creative.md"

@@ -1,5 +1,5 @@
 ---
-import type { Sprint } from "../data/sprints";
+import { startHref, type Sprint } from "../data/sprints";
 import { site } from "../data/site";
 
 interface Props {
@@ -18,11 +18,7 @@ const number = String(index + 1).padStart(2, "0");
   <p class="card__meta">{sprint.duration}</p>
   <p class="card__text">{sprint.summary}</p>
   <p class="price-line">{site.priceLine}</p>
-  {
-    sprint.href && (
-      <p class="card__action">
-        <a href={sprint.href}>{site.cta.sprints}</a>
-      </p>
-    )
-  }
+  <p class="card__action">
+    <a href={startHref(sprint.slug)}>Start<span class="visually-hidden"> {sprint.name}</span></a>
+  </p>
 </article>

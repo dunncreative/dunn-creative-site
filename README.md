@@ -1,6 +1,7 @@
 # Dunn Creative website
 
-Astro scaffold of the Dunn Creative website, built to **Website Master Brief v07** (`docs/website-master-brief-v07.md`).
+Astro scaffold of the Dunn Creative website, built to two joint locked references: **Website Master Brief v07** (`docs/website-master-brief-v07.md`)
+and the **Master Website Page Content Structure** (`docs/page-content-structure.md`, Dec 4, 2026).
 
 ## Stack
 
