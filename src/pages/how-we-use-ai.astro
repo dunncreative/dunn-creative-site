@@ -1,0 +1,22 @@
+---
+// How we use AI (brief section 6): short, approved, real text. Use locked data line.
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClosingCTA from "../components/ClosingCTA.astro";
+import ContentSlot from "../components/ContentSlot.astro";
+import { site } from "../data/site";
+---
+
+<BaseLayout title="How we use AI" noindex>
+  <section class="hero hero--compact" aria-labelledby="ai-heading">
+    <div class="container">
+      <h1 id="ai-heading">How we use AI</h1>
+      <p class="lede data-line">{site.aiDataLine}</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="container prose">
+      <ContentSlot id="how-we-use-ai-body" needs="Short, approved text for How we use AI." />
+    </div>
+  </section>
+  <ClosingCTA />
+</BaseLayout>

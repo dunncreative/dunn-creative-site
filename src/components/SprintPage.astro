@@ -1,0 +1,235 @@
+---
+/**
+ * Productized sprint page template (Website Master Brief v07, section 4).
+ * Ten sections, in order:
+ *  1. Hero with clear outcome
+ *  2. What you walk away with (grouped deliverables)
+ *  3. Menu (if choices exist)
+ *  4. How it runs (day or week timeline with decision points)
+ *  5. Proof
+ *  6. Is it right for you? (Good fit / Not a fit)
+ *  7. Everything is yours (ownership, recorded walkthrough, 30-day fixes)
+ *  8. FAQ
+ *  9. Other sprints
+ * 10. Closing CTA
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import ClosingCTA from "./ClosingCTA.astro";
+import ContentSlot from "./ContentSlot.astro";
+import ImageSlot from "./ImageSlot.astro";
+import SprintCard from "./SprintCard.astro";
+import { site } from "../data/site";
+import { sprints, type Sprint } from "../data/sprints";
+
+export interface DeliverableGroup {
+  title?: string;
+  items: string[];
+}
+
+export interface TimelineStep {
+  when: string;
+  what: string;
+}
+
+export interface SprintPageData {
+  sprint: Sprint;
+  /** 1. Outcome headline. Falls back to the sprint name. */
+  heroOutcome?: string;
+  /** 2. Grouped deliverables. Empty = content slot. */
+  deliverables?: DeliverableGroup[];
+  /** 3. Menu of choices, only if choices exist. */
+  menu?: { title: string; items: string[] };
+  /** 4. Timeline with decision points. Empty = content slot. */
+  timeline?: TimelineStep[];
+  /** 5. Proof name from the brief, if any. */
+  proof?: { name: string; href?: string };
+  /** Locked data line, where the brief specifies one. */
+  dataLine?: string;
+  /** Pages with unfilled slots are noindex. */
+  noindex?: boolean;
+}
+
+type Props = SprintPageData;
+
+const {
+  sprint,
+  heroOutcome,
+  deliverables = [],
+  menu,
+  timeline = [],
+  proof,
+  dataLine,
+  noindex = true,
+} = Astro.props;
+
+const others = sprints
+  .map((s, i) => ({ sprint: s, index: i }))
+  .filter(({ sprint: s }) => s.slug !== sprint.slug);
+const prefix = sprint.slug;
+---
+
+<BaseLayout title={sprint.name} description={`${sprint.duration}. ${sprint.summary}`} noindex={noindex}>
+  <!-- 1. Hero with clear outcome -->
+  <section class="hero sprint-hero" aria-labelledby="sprint-heading">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow">{sprint.name} · {sprint.duration}</p>
+        <h1 id="sprint-heading">{heroOutcome ?? sprint.name}</h1>
+        {heroOutcome && heroOutcome !== sprint.summary && <p class="lede">{sprint.summary}</p>}
+        {!heroOutcome && <p class="lede">{sprint.summary}</p>}
+        <p class="price-line">{site.priceLine}</p>
+        <p class="actions">
+          <a class="button" href="/contact/">{site.cta.sprints}</a>
+          <a href="/contact/">{site.cta.secondary}</a>
+        </p>
+      </div>
+      <ImageSlot id={`${prefix}-hero`} alt={`TODO: alt text for ${sprint.name} hero image`} ratio="landscape" />
+    </div>
+  </section>
+
+  <!-- 2. What you walk away with -->
+  <section class="section" aria-labelledby="walkaway-heading">
+    <div class="container">
+      <h2 id="walkaway-heading">What you walk away with</h2>
+      {
+        deliverables.length > 0 ? (
+          <div class="card-grid">
+            {deliverables.map((group) => (
+              <div class="card">
+                {group.title && <h3 class="card__title">{group.title}</h3>}
+                <ul class="capsules">
+                  {group.items.map((item) => (
+                    <li class="capsule">{item}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <ContentSlot id={`${prefix}-deliverables`} needs="Grouped deliverables for this sprint." />
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 3. Menu (if choices exist) -->
+  {
+    menu && (
+      <section class="section" aria-labelledby="menu-heading">
+        <div class="container">
+          <h2 id="menu-heading">{menu.title}</h2>
+          <ul class="capsules">
+            {menu.items.map((item) => (
+              <li class="capsule">{item}</li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+  {
+    !menu && (
+      <Fragment set:html={`<!-- SECTION 3 Menu [${prefix}]: omitted unless choices exist -->`} />
+    )
+  }
+
+  <!-- 4. How it runs -->
+  <section class="band band--dark" aria-labelledby="runs-heading">
+    <div class="container">
+      <h2 id="runs-heading">How it runs</h2>
+      {
+        timeline.length > 0 ? (
+          <ol class="timeline">
+            {timeline.map((step, i) => (
+              <li>
+                <span class="timeline__number">{String(i + 1).padStart(2, "0")}</span>
+                <span class="timeline__when">{step.when}</span>
+                <span class="timeline__what">{step.what}</span>
+              </li>
+            ))}
+          </ol>
+        ) : (
+          <ContentSlot id={`${prefix}-timeline`} needs="Day or week timeline with decision points." />
+        )
+      }
+    </div>
+  </section>
+
+  <!-- 5. Proof -->
+  <section class="section" aria-labelledby="proof-heading">
+    <div class="container">
+      <h2 id="proof-heading">Proof</h2>
+      {
+        proof ? (
+          <p class="proof-name">
+            {proof.href ? <a href={proof.href}>{proof.name}</a> : proof.name}
+          </p>
+        ) : null
+      }
+      <ContentSlot id={`${prefix}-proof`} needs="Proof: case-study details, year + role, outcome lines or quotes." />
+    </div>
+  </section>
+
+  <!-- 6. Is it right for you? -->
+  <section class="section" aria-labelledby="fit-heading">
+    <div class="container">
+      <h2 id="fit-heading">Is it right for you?</h2>
+      <div class="two-col">
+        <div class="card">
+          <h3 class="card__title">Good fit</h3>
+          <ContentSlot id={`${prefix}-good-fit`} needs="Good fit criteria." />
+        </div>
+        <div class="card">
+          <h3 class="card__title">Not a fit</h3>
+          <ContentSlot id={`${prefix}-not-fit`} needs="Not a fit criteria." />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Everything is yours -->
+  <section class="section" aria-labelledby="yours-heading">
+    <div class="container">
+      <h2 id="yours-heading">Everything is yours</h2>
+      <ul class="capsules">
+        <li class="capsule">Ownership</li>
+        <li class="capsule">Recorded walkthrough</li>
+        <li class="capsule">30-day fixes</li>
+      </ul>
+      <ContentSlot id={`${prefix}-ownership`} needs="Approved wording for ownership, recorded walkthrough and 30-day fixes." />
+    </div>
+  </section>
+
+  <!-- 8. FAQ -->
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="container">
+      <h2 id="faq-heading">FAQ</h2>
+      <p class="price-line">{site.priceLine}</p>
+      <ContentSlot id={`${prefix}-faq`} needs="FAQ questions and answers." />
+    </div>
+  </section>
+
+  <!-- 9. Other sprints -->
+  <section class="section" aria-labelledby="others-heading">
+    <div class="container">
+      <h2 id="others-heading">Other sprints</h2>
+      <div class="card-grid card-grid--3">
+        {others.map(({ sprint: s, index }) => <SprintCard sprint={s} index={index} />)}
+      </div>
+    </div>
+  </section>
+
+  {
+    dataLine && (
+      <section class="section" aria-labelledby="data-heading">
+        <div class="container">
+          <h2 id="data-heading" class="visually-hidden">Data and AI tools</h2>
+          <p class="data-line">{dataLine}</p>
+        </div>
+      </section>
+    )
+  }
+
+  <!-- 10. Closing CTA -->
+  <ClosingCTA />
+</BaseLayout>

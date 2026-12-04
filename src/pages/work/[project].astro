@@ -1,0 +1,48 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClosingCTA from "../../components/ClosingCTA.astro";
+import ContentSlot from "../../components/ContentSlot.astro";
+import ImageSlot from "../../components/ImageSlot.astro";
+import { projects } from "../../data/projects";
+
+export function getStaticPaths() {
+  return projects.map((project) => ({
+    params: { project: project.slug },
+    props: { project },
+  }));
+}
+
+const { project } = Astro.props;
+---
+
+<BaseLayout title={project.name} noindex={project.draft}>
+  <article>
+    <section class="hero hero--compact" aria-labelledby="project-heading">
+      <div class="container">
+        <p class="eyebrow"><a href={`/services/${project.areaSlug}/`}>{project.areaName}</a></p>
+        <h1 id="project-heading">{project.name}</h1>
+        <dl class:list={["meta-list", { "dev-only": !project.year && !project.role && !import.meta.env.DEV }]}>
+          <div>
+            <dt>Year</dt>
+            <dd>{project.year ?? <ContentSlot id={`${project.slug}-year`} needs="Year for this case study." />}</dd>
+          </div>
+          <div>
+            <dt>Role</dt>
+            <dd>{project.role ?? <ContentSlot id={`${project.slug}-role`} needs="Role for this case study." />}</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <ImageSlot id={`${project.slug}-hero`} alt={`TODO: alt text for ${project.name} hero frame`} ratio="wide" />
+      </div>
+    </section>
+    <section class="section">
+      <div class="container prose">
+        <ContentSlot id={`${project.slug}-story`} needs="Case-study content and any real outcome lines or quotes." />
+      </div>
+    </section>
+  </article>
+  <ClosingCTA />
+</BaseLayout>

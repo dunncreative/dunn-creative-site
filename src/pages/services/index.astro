@@ -1,0 +1,53 @@
+---
+// Services hub (brief section 6): locked headline and supporting line. Four cards.
+// “For teams” line. Five-question FAQ. Buyer sentence (About and Services hub).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import AreaCard from "../../components/AreaCard.astro";
+import ClosingCTA from "../../components/ClosingCTA.astro";
+import ContentSlot from "../../components/ContentSlot.astro";
+import { areas } from "../../data/areas";
+import { site } from "../../data/site";
+---
+
+<BaseLayout title="Services" description={site.servicesHub.supporting} noindex>
+  <section class="hero hero--compact" aria-labelledby="services-heading">
+    <div class="container">
+      <h1 id="services-heading">{site.servicesHub.headline}</h1>
+      <p class="lede">{site.servicesHub.supporting}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="areas-heading">
+    <div class="container">
+      <h2 id="areas-heading" class="visually-hidden">Service areas</h2>
+      <div class="card-grid card-grid--2">
+        {areas.map((area) => <AreaCard area={area} />)}
+      </div>
+      <p class="for-teams">
+        <a href="/sprints/ai-workflow-sprint/">{site.servicesHub.forTeams}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="who-heading">
+    <div class="container">
+      <h2 id="who-heading" class="visually-hidden">Who we work with</h2>
+      <p class="buyer-sentence">{site.buyerSentence}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="container">
+      <h2 id="faq-heading">FAQ</h2>
+      {
+        [1, 2, 3, 4, 5].map((n) => (
+          <div class="faq-item">
+            <ContentSlot id={`services-hub-faq-${n}`} needs={`FAQ question ${n} of 5, with answer.`} />
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <ClosingCTA />
+</BaseLayout>

@@ -1,2 +1,44 @@
 [build]
-  publish = "."
+  command = "npm run build"
+  publish = "dist"
+
+# Previously defined redirects (Website Master Brief v07, section 5)
+[[redirects]]
+  from = "/marketing-creative"
+  to = "/services/content-campaigns/"
+  status = 301
+
+[[redirects]]
+  from = "/marketing-creative/"
+  to = "/services/content-campaigns/"
+  status = 301
+
+[[redirects]]
+  from = "/services/marketing-creative"
+  to = "/services/content-campaigns/"
+  status = 301
+
+[[redirects]]
+  from = "/services/marketing-creative/"
+  to = "/services/content-campaigns/"
+  status = 301
+
+[[redirects]]
+  from = "/ai-for-teams"
+  to = "/sprints/ai-workflow-sprint/"
+  status = 301
+
+[[redirects]]
+  from = "/ai-for-teams/"
+  to = "/sprints/ai-workflow-sprint/"
+  status = 301
+
+[[redirects]]
+  from = "/sprints/ai-for-teams"
+  to = "/sprints/ai-workflow-sprint/"
+  status = 301
+
+[[redirects]]
+  from = "/sprints/ai-for-teams/"
+  to = "/sprints/ai-workflow-sprint/"
+  status = 301
