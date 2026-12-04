@@ -1,6 +1,8 @@
 ---
-// Home (brief section 6): short hero line + real work hero. Four-row What we do.
-// Selected work. How to work with us (dark). Founder band. Closing CTA.
+// Home (Page Content Structure, section 1):
+// hero + CTAs, client strip (approved logos only), What we do (four rows),
+// Selected work (four projects), How to work with us (dark): Audit → Sprint → Retainer,
+// founder band (photo + founder line + one concrete credit), closing CTA (dark).
 import BaseLayout from "../layouts/BaseLayout.astro";
 import ClosingCTA from "../components/ClosingCTA.astro";
 import ContentSlot from "../components/ContentSlot.astro";
@@ -8,9 +10,16 @@ import ImageSlot from "../components/ImageSlot.astro";
 import { areas } from "../data/areas";
 import { projects } from "../data/projects";
 import { site } from "../data/site";
+import { startHref } from "../data/sprints";
+
+const steps = [
+  { name: "Audit", href: startHref("audit") },
+  { name: "Sprint", href: "/sprints/" },
+  { name: "Retainer", href: "/sprints/" },
+];
 ---
 
-<BaseLayout title="Dunn Creative" description={site.homeHeroLine} noindex>
+<BaseLayout title={site.homeTitle} description={site.homeHeroLine} noindex>
   <section class="hero" aria-labelledby="hero-heading">
     <div class="container">
       <h1 id="hero-heading">
@@ -20,12 +29,24 @@ import { site } from "../data/site";
       <p class="lede">{site.homeHeroLine}</p>
       <p class="actions">
         <a class="button" href="/contact/">{site.cta.primary}</a>
-        <a href="/contact/">{site.cta.secondary}</a>
+        <a href={startHref("audit")}>{site.cta.secondary}</a>
       </p>
-      <ImageSlot id="home-hero" alt="TODO: alt text for real work hero frame" ratio="wide" />
+      <ImageSlot id="home-hero" ratio="wide" />
     </div>
   </section>
 
+  <!-- 1. Client strip: grayscale approved logos only. Hidden until approved logos exist. -->
+  <!-- 1. Client strip: grayscale approved logos only. Grey placeholder logo boxes until then. -->
+  <section class="client-strip" aria-label="Clients">
+    <div class="container">
+      <ul class="logo-boxes">
+        {[1, 2, 3, 4, 5, 6].map((n) => <li><ImageSlot id={`home-client-logo-${n}`} ratio="logo" /></li>)}
+      </ul>
+      <ContentSlot id="home-client-strip" needs="Approved client logos (grayscale) for the client strip." />
+    </div>
+  </section>
+
+  <!-- 2. What we do -->
   <section class="section" aria-labelledby="what-we-do-heading">
     <div class="container">
       <h2 id="what-we-do-heading">What we do</h2>
@@ -43,6 +64,7 @@ import { site } from "../data/site";
     </div>
   </section>
 
+  <!-- 3. Selected work -->
   <section class="section" aria-labelledby="selected-work-heading">
     <div class="container">
       <h2 id="selected-work-heading">Selected work</h2>
@@ -51,9 +73,9 @@ import { site } from "../data/site";
           projects.map((project) => (
             <li>
               <a class="work-card" href={`/work/${project.slug}/`}>
-                <ImageSlot id={`home-work-${project.slug}`} alt={`TODO: alt text for ${project.name} image`} />
-                <span class="work-card__name">{project.name}</span>
+                <ImageSlot id={`home-work-${project.slug}`} />
                 <span class="work-card__area">{project.areaName}</span>
+                <span class="work-card__name">{project.name}</span>
               </a>
             </li>
           ))
@@ -62,21 +84,37 @@ import { site } from "../data/site";
     </div>
   </section>
 
+  <!-- 4. How to work with us (dark band): Audit → Sprint → Retainer -->
   <section class="band band--dark" aria-labelledby="how-heading">
     <div class="container">
       <h2 id="how-heading">How to work with us</h2>
-      <p>{site.priceLine}</p>
-      <ContentSlot id="home-how-to-work" needs="How to work with us: process steps for the dark band." />
+      <ol class="steps">
+        {
+          steps.map((step, i) => (
+            <li class="step">
+              <span class="step__number">{String(i + 1).padStart(2, "0")}</span>
+              <a class="step__name" href={step.href}>{step.name}</a>
+              {i < steps.length - 1 && <span class="step__arrow" aria-hidden="true">→</span>}
+            </li>
+          ))
+        }
+      </ol>
+      <p class="price-line">{site.priceLine}</p>
       <p class="actions"><a class="button" href="/sprints/">{site.cta.sprints}</a></p>
     </div>
   </section>
 
-  <!-- Founder band: the only place the founder line appears (brief section 1) -->
+  <!-- 5. Founder band (founder line allowed here) -->
   <section class="section founder-band" aria-label="Founder">
-    <div class="container">
-      <p class="founder-line">{site.founderLine}</p>
+    <div class="container founder-band__grid">
+      <ImageSlot id="home-founder-photo" ratio="portrait" />
+      <div>
+        <p class="founder-line">{site.founderLine}</p>
+        <ContentSlot id="home-founder-credit" needs="One concrete founder credit." />
+      </div>
     </div>
   </section>
 
+  <!-- 6. Closing CTA (dark band) -->
   <ClosingCTA />
 </BaseLayout>

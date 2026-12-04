@@ -1,4 +1,6 @@
 ---
+// Work (Page Content Structure, section 2): hero “Selected work.”, four cards with
+// area labels, no filters.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClosingCTA from "../../components/ClosingCTA.astro";
 import ImageSlot from "../../components/ImageSlot.astro";
@@ -8,7 +10,8 @@ import { projects } from "../../data/projects";
 <BaseLayout title="Work" noindex>
   <section class="hero hero--compact" aria-labelledby="work-heading">
     <div class="container">
-      <h1 id="work-heading">Work</h1>
+      <h1 id="work-heading">Selected work.</h1>
+      <ImageSlot id="work-hero" ratio="wide" />
     </div>
   </section>
   <section class="section">
@@ -18,9 +21,9 @@ import { projects } from "../../data/projects";
           projects.map((project) => (
             <li>
               <a class="work-card" href={`/work/${project.slug}/`}>
-                <ImageSlot id={`work-${project.slug}`} alt={`TODO: alt text for ${project.name} image`} />
-                <span class="work-card__name">{project.name}</span>
+                <ImageSlot id={`work-${project.slug}`} />
                 <span class="work-card__area">{project.areaName}</span>
+                <span class="work-card__name">{project.name}</span>
               </a>
             </li>
           ))

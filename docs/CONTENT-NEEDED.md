@@ -1,56 +1,85 @@
 # Content needed before launch
 
-Scaffold of the Astro site against **Website Master Brief v07** (`docs/website-master-brief-v07.md`).
-Locked copy is used exactly where the brief gives it. Nothing below has been invented: missing
-content is left as a **content slot**.
+The site follows two joint locked references:
+- `docs/website-master-brief-v07.md` (Website Master Brief v07)
+- `docs/page-content-structure.md` (Dunn Creative — Master Website Page Content Structure, Dec 4, 2026)
 
-## How slots work
+Locked copy is used exactly where the docs give it. Nothing here has been invented. Missing content
+is left as a **content slot**, or (for the Work area and images) as an explicit **placeholder**.
+
+**Course change (Freeman, Dec 4, 2026):** the current site at dunncreative.netlify.app is only a loose
+reference and is **not** a content source. Nothing on this site is taken from it. For now, images are
+neutral grey placeholders everywhere, and the four case studies are placeholders (Example 1–4) with
+lorem ipsum. **All placeholders and lorem ipsum must be replaced before launch.**
+
+## How slots and placeholders work
 
 - **Content slots** (`src/components/ContentSlot.astro`) output an HTML comment
   `<!-- CONTENT SLOT [id]: … -->` in every build, and a visible “Content needed” note **only in `astro dev`**.
-- **Image slots** (`src/components/ImageSlot.astro`) are neutral grey panels. The alt-text TODO is in an
-  HTML comment; the panel is `aria-hidden` until a real photo is added.
-- Empty scaffold blocks that would otherwise show as blank cards/fields in production
-  (the six offer cards on area pages, Year/Role on case studies, the Budget field on Contact)
-  carry the `dev-only` class and are hidden in production builds.
-- **Launch gates (brief section 7)** forbid placeholders in production. Every page is therefore
-  marked `noindex` (`<meta name="robots" content="noindex">`). Remove `noindex` from a page only
-  once its slots are filled. Also set the production domain in `astro.config.mjs` (`site` /
-  `SITE_URL`) so canonical and Open Graph URLs become absolute.
-- The Netlify contact form has not been tested end to end; confirm it sends after the first deploy
-  (launch gate: no form that does not send).
+- **Placeholder images** (`src/components/ImageSlot.astro`) are neutral grey panels with
+  `role="img"` and `aria-label="Placeholder image"`, shown in every build.
+- **Lorem ipsum** is used, visibly in production, for the case-study sections and sprint Proof content.
+- Empty scaffold blocks that would otherwise be blank in production carry `dev-only` and are hidden:
+  Includes capsules, “Often paired with”, unanswered FAQs, About career timeline and specialists line,
+  founder credit, contact Budget field, empty sprint-template sections.
+- **Launch gates** forbid placeholders and lorem ipsum in production. Pages that still have unfilled
+  slots or placeholders are `noindex`. `/how-we-use-ai/` has all four of its points and is indexable.
+- The Netlify contact form (success page `/contact/thanks/`) has not been tested end to end.
 
-## Mapped to brief section 8, “What Freeman provides”
+## Placeholders that must be replaced before launch
 
-| # | Freeman provides (section 8) | Where it is needed | Slot id(s) |
-|---|------------------------------|--------------------|------------|
-| 1 | Approved client logos | Not placed yet; no logo strip in the scaffold | — |
-| 2 | Real hero frames for Home, area pages, About, and case studies | `/`, `/services/[area]/` (case-study hero), `/about/` (Wyoming photography hero), `/work/[project]/`, sprint detail pages | `home-hero`, `brand-identity-case-hero`, `web-digital-case-hero`, `content-campaigns-case-hero`, `film-motion-case-hero`, `about-hero`, `ironwood-homes-hero`, `mountain-mind-project-hero`, `asymbol-hero`, `jeremy-jones-deeper-hero`, `home-work-*`, `work-*`, `brand-sprint-hero`, `ai-workflow-sprint-hero` |
-| 3 | Year + role for each case study | `/work/ironwood-homes/`, `/work/mountain-mind-project/`, `/work/asymbol/`, `/work/jeremy-jones-deeper/` (fields `year` / `role` in `src/data/projects.ts`) | `*-year`, `*-role` |
-| 4 | Any real outcome lines or quotes | Case-study pages; Proof section on sprint detail pages | `*-story`, `brand-sprint-proof`, `ai-workflow-sprint-proof` |
-| 5 | Confirmation of audit wording, reply line, and retainer terms | Audit card on `/contact/`; reply line on `/contact/`; Creative Retainer card on `/sprints/` | `contact-audit-wording`, `contact-reply-line` |
-| 6 | Budget ranges | Budget question on `/contact/` | `contact-budget` |
-| 7 | Approval of How we use AI and Privacy drafts | `/how-we-use-ai/`, `/privacy/` | `how-we-use-ai-body`, `privacy-body` |
+| Placeholder | Where |
+|-------------|-------|
+| Grey placeholder images (heroes, cards, founder band, About, case studies) | All pages with images |
+| Client strip: six grey logo boxes (approved grayscale logos needed) | `/` |
+| Case studies **Example 1–4** (`/work/example-1/` … `/work/example-4/`), one per area: Example 1 Brand Identity, Example 2 Web & Digital, Example 3 Content & Campaigns, Example 4 Film & Motion | `/work/`, Home Selected work, area pages case study, Services hub “See it in”, Brand Sprint Proof |
+| Lorem ipsum: Year, Role, Challenge, Approach, Outcome, Delivered list | Each Example case study |
+| Lorem ipsum: Proof content | `/sprints/brand-sprint/`, `/sprints/ai-workflow-sprint/` (label “Client Zero (Lab note)” is locked and kept) |
 
-## Other gaps (not listed in section 8, still needed)
+## Mapped to brief v07 section 8, “What Freeman provides”
+
+| # | Freeman provides | Status |
+|---|------------------|--------|
+| 1 | Approved client logos | **Needed** (grey logo boxes shown) |
+| 2 | Real hero frames for Home, area pages, About, and case studies | **Needed** (grey placeholders shown) |
+| 3 | Year + role for each case study | **Needed** (lorem ipsum shown) |
+| 4 | Any real outcome lines or quotes | **Needed** (lorem ipsum shown) |
+| 5 | Confirmation of audit wording, reply line, and retainer terms | Reply line confirmed in the Page Content Structure: “We reply within one business day.” Audit wording given there too. Retainer terms still needed. |
+| 6 | Budget ranges | **Needed.** Four ranges called for, no values given. Budget field hidden in production. |
+| 7 | Approval of How we use AI and Privacy drafts | How we use AI filled with the four points from the Page Content Structure, section 9 (incl. the locked data line). **Privacy still needed.** |
+
+## Other gaps
 
 | Gap | Where | Slot id(s) |
 |-----|-------|------------|
-| Six offer cards per area (title, line, Includes capsules) | `/services/brand-identity/`, `/services/web-digital/`, `/services/content-campaigns/`, `/services/film-motion/` | `<area>-offer-1` … `<area>-offer-6` |
-| FAQ questions and answers | Area pages; Services hub (five questions); sprint detail pages | `<area>-faq`, `services-hub-faq-1` … `services-hub-faq-5`, `brand-sprint-faq`, `ai-workflow-sprint-faq` |
-| “How to work with us” process steps (dark band) | `/` | `home-how-to-work` |
-| Sprint deliverables beyond the locked AI Workflow list | `/sprints/brand-sprint/` | `brand-sprint-deliverables` |
-| Day/week timeline with decision points | `/sprints/ai-workflow-sprint/` (Brand Sprint shows only the locked Day 3 / Day 10 points) | `ai-workflow-sprint-timeline` |
-| Good fit / Not a fit criteria | Both sprint detail pages | `*-good-fit`, `*-not-fit` |
-| Approved wording for ownership, recorded walkthrough, 30-day fixes | Both sprint detail pages (the three labels come from the template outline in section 4) | `*-ownership` |
-| Menu of choices, if any exist | Sprint detail pages (section omitted when no menu data) | — |
-| Career timeline with real titles | `/about/` | `about-timeline` |
-| Lab content | `/lab/` | `lab-body` |
-| Production domain | `astro.config.mjs` | — |
-| Open Graph share image | All pages (none set) | — |
+| Includes capsule contents for the six offer cards on each area page | Four area pages | `<area>-offer-1-includes` … `<area>-offer-6-includes` |
+| “Often paired with” areas | Four area pages | `<area>-paired` |
+| Short intro for Content & Campaigns and Film & Motion | Those two area pages (section omitted) | — |
+| Services hub FAQ: question wording and answers for timeline, who does the work, how AI is used, working remotely (only Cost is filled, with the price line) | `/services/` | `services-hub-faq-*` |
+| Area page FAQ questions and answers (4–6 per area; only Cost is filled) | Four area pages | `<area>-faq-*` |
+| Sprint detail content: Brand Sprint deliverables, AI Workflow timeline, Good fit / Not a fit, ownership wording, FAQ, menu | Sprint detail pages | `brand-sprint-deliverables`, `ai-workflow-sprint-timeline`, `*-good-fit`, `*-not-fit`, `*-ownership`, `*-faq` |
+| One concrete founder credit; About founder details | `/`, `/about/` | `home-founder-credit`, `about-founder-credits` |
+| About career timeline with real titles; one line on specialists | `/about/` | `about-timeline`, `about-specialists` |
+| Privacy policy | `/privacy/` | `privacy-body` |
+| Lab finished pieces | `/lab/` | `lab-body` |
+| Old Squarespace URLs to redirect | `netlify.toml` | — |
+| Open Graph share image | All pages | — |
+| Booking card on Contact: omitted because no real calendar link exists | `/contact/` | — |
+
+## Wording differences between the two locked docs (newer Page Content Structure used)
+
+| Sprint | Brief v07 | Page Content Structure (used) |
+|--------|-----------|-------------------------------|
+| Audit | Free senior review with **a** written fix list and recorded walkthrough. | Free senior review with written fix list and recorded walkthrough. |
+| Web Sprint | Landing page in two weeks or up to five pages in four**, live on your domain**. | Landing page in two weeks or up to five pages in four. |
+| Film Campaign Sprint | Key art, trailer cutdowns and launch assets **for a film or athlete project**. | Key art, trailer cutdowns and launch assets. |
+| Creative Retainer | One request at a time, the same senior eye**, month to month**. | One request at a time, the same senior eye. |
 
 ## Notes
 
-- The uploaded brief ends with a stray line: `file_path="/workspace/artifacts/Website-Master-Brief-v07-Dunn-Creative.md"`. It was left as uploaded.
-- Detail pages exist only for Brand Sprint and AI Workflow Sprint, per the sitemap. The other five
-  offers appear as cards on `/sprints/`.
+- The stray trailing `file_path=...` line has been removed from both docs.
+- Detail pages exist only for Brand Sprint and AI Workflow Sprint, per the sitemap.
+- Start links use `/contact/?interest=<sprint-slug>`. The sprint select is set to that sprint, and the
+  matching locked chip is ticked where there is one (Brand Sprint → Brand Identity, Web Sprint → Web &
+  Digital, Pitch Deck Sprint → Pitch deck, Film Campaign Sprint → Film & Motion, AI Workflow Sprint →
+  AI for my team). Audit and Creative Retainer have no matching chip, so only the sprint select is set.

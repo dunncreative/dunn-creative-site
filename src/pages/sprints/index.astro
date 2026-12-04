@@ -1,5 +1,7 @@
 ---
-// Sprints index: seven offers in brief order. Main way to buy.
+// Sprints index (Page Content Structure, section 5): hero “Senior work, on a fixed date.”
+// Seven cards in locked order, each with the price line and a Start link that
+// pre-selects the contact form.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClosingCTA from "../../components/ClosingCTA.astro";
 import SprintCard from "../../components/SprintCard.astro";
@@ -7,12 +9,10 @@ import { sprints } from "../../data/sprints";
 import { site } from "../../data/site";
 ---
 
-<BaseLayout title="Sprints" description={site.priceLine} noindex>
+<BaseLayout title="Sprints" description="Senior work, on a fixed date." noindex>
   <section class="hero hero--compact" aria-labelledby="sprints-heading">
     <div class="container">
-      <h1 id="sprints-heading">Sprints</h1>
-      <p class="price-line">{site.priceLine}</p>
-      <p class="actions"><a class="button" href="/contact/">{site.cta.sprints}</a></p>
+      <h1 id="sprints-heading">Senior work, on a fixed date.</h1>
     </div>
   </section>
 

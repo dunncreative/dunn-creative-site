@@ -1,7 +1,10 @@
 ---
+// Case study template (Page Content Structure, section 2):
+// hero image, year + role, short challenge / approach / outcome, Delivered list, closing CTA.
+// Placeholder: Example 1–4 with lorem ipsum in every section (Freeman, Dec 4, 2026).
+// Must be replaced with real case studies before launch (docs/CONTENT-NEEDED.md).
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClosingCTA from "../../components/ClosingCTA.astro";
-import ContentSlot from "../../components/ContentSlot.astro";
 import ImageSlot from "../../components/ImageSlot.astro";
 import { projects } from "../../data/projects";
 
@@ -13,34 +16,59 @@ export function getStaticPaths() {
 }
 
 const { project } = Astro.props;
+const parts = [
+  { title: "Challenge", text: project.challenge },
+  { title: "Approach", text: project.approach },
+  { title: "Outcome", text: project.outcome },
+];
 ---
 
-<BaseLayout title={project.name} noindex={project.draft}>
+<BaseLayout title={project.name} noindex={project.placeholder}>
   <article>
+    <!-- Hero image -->
     <section class="hero hero--compact" aria-labelledby="project-heading">
       <div class="container">
+        <ImageSlot id={`${project.slug}-hero`} ratio="wide" />
         <p class="eyebrow"><a href={`/services/${project.areaSlug}/`}>{project.areaName}</a></p>
         <h1 id="project-heading">{project.name}</h1>
-        <dl class:list={["meta-list", { "dev-only": !project.year && !project.role && !import.meta.env.DEV }]}>
+        <!-- Year + role -->
+        <dl class="meta-list">
           <div>
             <dt>Year</dt>
-            <dd>{project.year ?? <ContentSlot id={`${project.slug}-year`} needs="Year for this case study." />}</dd>
+            <dd>{project.year}</dd>
           </div>
           <div>
             <dt>Role</dt>
-            <dd>{project.role ?? <ContentSlot id={`${project.slug}-role`} needs="Role for this case study." />}</dd>
+            <dd>{project.role}</dd>
           </div>
         </dl>
       </div>
     </section>
-    <section class="section">
+
+    <!-- Challenge / approach / outcome -->
+    <section class="section" aria-labelledby="story-heading">
       <div class="container">
-        <ImageSlot id={`${project.slug}-hero`} alt={`TODO: alt text for ${project.name} hero frame`} ratio="wide" />
+        <h2 id="story-heading" class="visually-hidden">The project</h2>
+        <div class="three-col">
+          {
+            parts.map((part) => (
+              <div class="story-part">
+                <h3 class="story-part__title">{part.title}</h3>
+                <p>{part.text}</p>
+              </div>
+            ))
+          }
+        </div>
       </div>
     </section>
-    <section class="section">
-      <div class="container prose">
-        <ContentSlot id={`${project.slug}-story`} needs="Case-study content and any real outcome lines or quotes." />
+
+    <!-- Delivered -->
+    <section class="section" aria-labelledby="delivered-heading">
+      <div class="container">
+        <h2 id="delivered-heading">Delivered</h2>
+        <ul class="delivered-list">
+          {project.delivered.map((item) => <li>{item}</li>)}
+        </ul>
       </div>
     </section>
   </article>

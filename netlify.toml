@@ -2,7 +2,8 @@
   command = "npm run build"
   publish = "dist"
 
-# Previously defined redirects (Website Master Brief v07, section 5)
+# Redirects (Website Master Brief v07 section 5; Page Content Structure “Redirects (301)”)
+# Old Squarespace URLs are not known yet: see docs/CONTENT-NEEDED.md.
 [[redirects]]
   from = "/marketing-creative"
   to = "/services/content-campaigns/"
@@ -41,4 +42,44 @@
 [[redirects]]
   from = "/sprints/ai-for-teams/"
   to = "/sprints/ai-workflow-sprint/"
+  status = 301
+
+[[redirects]]
+  from = "/services/ai-creative"
+  to = "/services/content-campaigns/"
+  status = 301
+
+[[redirects]]
+  from = "/services/ai-creative/"
+  to = "/services/content-campaigns/"
+  status = 301
+
+[[redirects]]
+  from = "/services/ai-for-teams"
+  to = "/sprints/ai-workflow-sprint/"
+  status = 301
+
+[[redirects]]
+  from = "/services/ai-for-teams/"
+  to = "/sprints/ai-workflow-sprint/"
+  status = 301
+
+[[redirects]]
+  from = "/ai"
+  to = "/how-we-use-ai/"
+  status = 301
+
+[[redirects]]
+  from = "/ai/"
+  to = "/how-we-use-ai/"
+  status = 301
+
+[[redirects]]
+  from = "/ai-statement"
+  to = "/how-we-use-ai/"
+  status = 301
+
+[[redirects]]
+  from = "/ai-statement/"
+  to = "/how-we-use-ai/"
   status = 301

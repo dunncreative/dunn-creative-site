@@ -1,4 +1,4 @@
-/** Site-wide locked copy from Website Master Brief v07. */
+/** Site-wide locked copy from Website Master Brief v07 and the Page Content Structure (Dec 4, 2026). */
 export const site = {
   name: "Dunn Creative",
   homeHeadline: ["Big-studio craft.", "Small-studio care."],
@@ -24,6 +24,13 @@ export const site = {
   },
   aiDataLine:
     "Where a tool allows it, we set it up so your files aren’t used to train models, and we tell you which settings we used. Client imagery uses commercially safe models.",
+  homeTitle: "Dunn Creative · Creative studio in Jackson, WY",
+  responseLine: "We reply within one business day.",
+  howWeUseAi: [
+    "AI does the legwork. People do the thinking.",
+    "Always labelled.",
+    "Commercially safe models.",
+  ],
   contactChips: [
     "Brand Identity",
     "Web & Digital",

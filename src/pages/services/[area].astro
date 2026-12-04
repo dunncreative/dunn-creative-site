@@ -1,71 +1,132 @@
 ---
-// Area pages (brief section 6): six offer cards. How AI helps line. Case-study hero.
-// How to buy it panel. FAQ. No “To come” chips.
+// Area page template (Page Content Structure, section 4), nine sections in order:
+// 1 Hero (project image + promise headline) · 2 Short intro · 3 Six offer cards with
+// Includes capsules · 4 “How AI helps here” · 5 Case study · 6 How to buy it (black panel) ·
+// 7 Often paired with · 8 4–6 question FAQ · 9 Closing CTA.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClosingCTA from "../../components/ClosingCTA.astro";
 import ContentSlot from "../../components/ContentSlot.astro";
 import ImageSlot from "../../components/ImageSlot.astro";
 import { areas } from "../../data/areas";
 import { site } from "../../data/site";
+import { projectForArea } from "../../data/projects";
 
 export function getStaticPaths() {
   return areas.map((area) => ({ params: { area: area.slug }, props: { area } }));
 }
 
 const { area } = Astro.props;
-const offerSlots = [1, 2, 3, 4, 5, 6];
+const isDev = import.meta.env.DEV;
+const project = projectForArea(area.slug);
+const faqSlots = [1, 2, 3, 4];
 ---
 
 <BaseLayout title={area.name} description={area.oneLine} noindex>
-  <section class="hero hero--compact" aria-labelledby="area-heading">
-    <div class="container">
-      <h1 id="area-heading">{area.name}</h1>
-      <p class="lede">{area.oneLine}</p>
+  <!-- 1. Hero -->
+  <section class="hero area-hero" aria-labelledby="area-heading">
+    <div class="container hero__grid">
+      <div>
+        <p class="eyebrow">{area.name}</p>
+        <h1 id="area-heading">{area.oneLine}</h1>
+      </div>
+      <ImageSlot id={`${area.slug}-hero`} ratio="landscape" />
     </div>
   </section>
 
-  <!-- Case-study hero -->
-  <section class="section" aria-labelledby="case-heading">
-    <div class="container">
-      <a class="case-hero" href={`/work/${area.proof.projectSlug}/`}>
-        <ImageSlot id={`${area.slug}-case-hero`} alt={`TODO: alt text for ${area.proof.name} case-study hero`} ratio="wide" />
-        <span class="case-hero__label" id="case-heading">{area.proof.name}</span>
-      </a>
-    </div>
-  </section>
+  <!-- 2. Short intro -->
+  {
+    area.intro || area.platformNote ? (
+      <section class="section area-intro">
+        <div class="container">
+          {area.intro && <p class="lede">{area.intro}</p>}
+          {area.platformNote && <p class="lede">{area.platformNote}</p>}
+        </div>
+      </section>
+    ) : (
+      <Fragment set:html={`<!-- SECTION 2 Short intro [${area.slug}]: no intro given in the docs -->`} />
+    )
+  }
 
-  <!-- Six offer cards -->
+  <!-- 3. Six offer cards -->
   <section class="section" aria-labelledby="offers-heading">
     <div class="container">
       <h2 id="offers-heading" class="visually-hidden">Offers</h2>
-      <div class:list={["card-grid", "card-grid--3", { "dev-only": !import.meta.env.DEV }]}>
+      <div class="card-grid card-grid--3">
         {
-          offerSlots.map((n) => (
+          area.offers.map((offer, i) => (
             <article class="card offer-card">
-              <ContentSlot id={`${area.slug}-offer-${n}`} needs={`Offer card ${n} of 6: title, line and Includes capsules.`} />
+              <h3 class="card__title">{offer}</h3>
+              <!-- Includes capsules: contents not given in either locked doc. Hidden until supplied. -->
+              <div class:list={["includes", { "dev-only": !isDev }]}>
+                <p class="includes__label">Includes</p>
+                <ContentSlot id={`${area.slug}-offer-${i + 1}-includes`} needs={`Includes capsules for “${offer}”.`} />
+              </div>
             </article>
           ))
         }
       </div>
+      {
+        area.platformNote && area.intro && <p class="platform-note">{area.platformNote}</p>
+      }
+    </div>
+  </section>
+
+  <!-- 4. How AI helps here -->
+  <section class="section ai-helps-section">
+    <div class="container">
       <p class="ai-helps"><span class="ai-helps__label">How AI helps here:</span> {area.howAiHelps}</p>
     </div>
   </section>
 
-  <!-- How to buy it panel (black band) -->
+  <!-- 5. Case study -->
+  <section class="section" aria-labelledby="case-heading">
+    <div class="container">
+      <a class="case-hero" href={`/work/${project.slug}/`}>
+        <ImageSlot id={`${area.slug}-case-study`} ratio="wide" />
+        <span class="eyebrow">{area.name}</span>
+        <span class="case-hero__label" id="case-heading">{project.name}</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- 6. How to buy it (black panel) -->
   <section class="band band--dark" aria-labelledby="buy-heading">
     <div class="container buy-panel">
       <h2 id="buy-heading">How to buy it</h2>
       <p class="buy-panel__offer">{area.buyItAs}</p>
+      <p class="price-line">{site.priceLine}</p>
       <p class="actions"><a class="button" href={area.buyHref}>{site.cta.sprints}</a></p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="faq-heading">
+  <!-- 7. Often paired with -->
+  <section class:list={["section", { "dev-only": !isDev }]} aria-labelledby="paired-heading">
     <div class="container">
-      <h2 id="faq-heading">FAQ</h2>
-      <ContentSlot id={`${area.slug}-faq`} needs="FAQ questions and answers for this area." />
+      <h2 id="paired-heading">Often paired with</h2>
+      <ContentSlot id={`${area.slug}-paired`} needs="Which areas this one is often paired with." />
     </div>
   </section>
 
+  <!-- 8. FAQ (4–6 questions) -->
+  <section class="section" aria-labelledby="faq-heading">
+    <div class="container">
+      <h2 id="faq-heading">FAQ</h2>
+      <div class="faq-list">
+        <details class="faq-item">
+          <summary>Cost</summary>
+          <p>{site.priceLine}</p>
+        </details>
+        {
+          faqSlots.map((n) => (
+            <div class:list={["faq-item", { "dev-only": !isDev }]}>
+              <ContentSlot id={`${area.slug}-faq-${n}`} needs={`FAQ question ${n + 1} of 4–6, with answer.`} />
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Closing CTA -->
   <ClosingCTA />
 </BaseLayout>

@@ -1,20 +1,24 @@
 ---
-// Contact (brief section 6): working Netlify Form. Locked chips. Budget question.
-// Audit card. Reply-within-one-business-day line.
-import BaseLayout from "../layouts/BaseLayout.astro";
-import ClosingCTA from "../components/ClosingCTA.astro";
-import ContentSlot from "../components/ContentSlot.astro";
-import { sprints } from "../data/sprints";
-import { site } from "../data/site";
+// Contact (Page Content Structure, section 8): Netlify Form with honeypot + success state
+// (/contact/thanks/), locked chips, budget question (four ranges, values pending),
+// audit card, response line. No booking card (no real calendar link).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClosingCTA from "../../components/ClosingCTA.astro";
+import ContentSlot from "../../components/ContentSlot.astro";
+import { sprints } from "../../data/sprints";
+import { site } from "../../data/site";
 
 const audit = sprints.find((s) => s.slug === "audit")!;
+const isDev = import.meta.env.DEV;
+// Sprint slug -> locked chip, for ?interest=<sprint-slug> pre-selection.
+const preselect = Object.fromEntries(sprints.map((s) => [s.slug, { chip: s.chip, sprint: s.name }]));
 ---
 
-<BaseLayout title="Contact" description={site.closingCta} noindex>
+<BaseLayout title="Let’s talk" description={site.responseLine} noindex>
   <section class="hero hero--compact" aria-labelledby="contact-heading">
     <div class="container">
       <h1 id="contact-heading">Let’s talk</h1>
-      <ContentSlot id="contact-reply-line" needs="Reply-within-one-business-day line (wording to be confirmed)." />
+      <p class="lede">{site.responseLine}</p>
     </div>
   </section>
 
@@ -25,7 +29,7 @@ const audit = sprints.find((s) => s.slug === "audit")!;
         class="contact-form"
         name="contact"
         method="POST"
-        action="/contact/?sent=1"
+        action="/contact/thanks/"
         data-netlify="true"
         netlify-honeypot="bot-field"
       >
@@ -57,14 +61,22 @@ const audit = sprints.find((s) => s.slug === "audit")!;
           </div>
         </fieldset>
 
-        <!-- Budget question: ranges pending from Freeman (brief section 8).
-             In production the field is not rendered until the ranges exist. -->
-        <div class:list={["field", { "dev-only": !import.meta.env.DEV }]}>
+        <div class="field">
+          <label for="sprint">Sprint</label>
+          <select id="sprint" name="sprint">
+            <option value="">—</option>
+            {sprints.map((s) => <option value={s.slug}>{s.name}</option>)}
+          </select>
+        </div>
+
+        <!-- Budget question: four ranges (Page Content Structure, section 8); values pending.
+             Hidden in production until the ranges exist. -->
+        <div class:list={["field", { "dev-only": !isDev }]}>
           <label for="budget">Budget</label>
           <select id="budget" name="budget" disabled>
             <option value="">—</option>
           </select>
-          <ContentSlot id="contact-budget" needs="Budget ranges for the budget question." />
+          <ContentSlot id="contact-budget" needs="Four budget ranges for the budget question." />
         </div>
 
         <div class="field">
@@ -79,10 +91,23 @@ const audit = sprints.find((s) => s.slug === "audit")!;
         <h2 id="audit-heading">{audit.name}</h2>
         <p class="card__meta">{audit.duration}</p>
         <p>{audit.summary}</p>
-        <ContentSlot id="contact-audit-wording" needs="Confirmation of audit wording." />
-        <p class="actions"><a class="button" href="#contact-form">{site.cta.secondary}</a></p>
+        <p class="actions"><a class="button" href="/contact/?interest=audit#contact-form">{site.cta.secondary}</a></p>
       </aside>
     </div>
   </section>
   <ClosingCTA />
 </BaseLayout>
+
+<script is:inline define:vars={{ preselect }}>
+  (function () {
+    var slug = new URLSearchParams(window.location.search).get("interest");
+    if (!slug || !preselect[slug]) return;
+    var entry = preselect[slug];
+    if (entry.chip) {
+      var chip = document.querySelector('input[name="interest"][value="' + entry.chip.replace(/"/g, '\\"') + '"]');
+      if (chip) chip.checked = true;
+    }
+    var select = document.getElementById("sprint");
+    if (select) select.value = slug;
+  })();
+</script>

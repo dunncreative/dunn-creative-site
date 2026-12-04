@@ -1,6 +1,7 @@
 ---
 import SprintPage from "../../components/SprintPage.astro";
 import { getSprint } from "../../data/sprints";
+import { projectForArea } from "../../data/projects";
 
 const sprint = getSprint("brand-sprint");
 ---
@@ -12,6 +13,6 @@ const sprint = getSprint("brand-sprint");
     { when: "Day 3", what: "Two directions" },
     { when: "Day 10", what: "Finished identity" },
   ]}
-  proof={{ name: "Ironwood Homes", href: "/work/ironwood-homes/" }}
+  proof={{ name: projectForArea("brand-identity").name, href: `/work/${projectForArea("brand-identity").slug}/` }}
   noindex
 />
