@@ -54,7 +54,7 @@ export const sprints: Sprint[] = [
       "Landing Page, Starter, or Website. Systems handed over for future edits.",
     href: "/sprints/web-sprint/",
     chip: "Web & Digital",
-    price: "from $10,000",
+    price: "from $5,000",
     seeLabel: "See Web Sprint",
     listed: true,
   },
@@ -166,7 +166,7 @@ export const brandTiersNote =
 export const webTiers: Tier[] = [
   {
     name: "Landing Page",
-    price: "from $8,000",
+    price: "from $5,000",
     duration: "1–2 weeks",
     bestWhen: "One offer or launch that needs a single focused page.",
   },
@@ -189,4 +189,4 @@ export const webTiers: Tier[] = [
 export const worksBestWhen = "One decision-maker and settled positioning.";
 
 export const webTiersNote =
-  "Systems and files are handed over so you or Claude can extend later.";
+  "Systems and files are handed over so you or your team can extend later.";

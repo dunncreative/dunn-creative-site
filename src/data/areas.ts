@@ -72,7 +72,7 @@ export const areas: Area[] = [
     buyItAs: "Web Sprint, then Care",
     buyHref: "/sprints/web-sprint/",
     buyUpdate: {
-      text: "Available as a Web Sprint — from $10,000. Landing Page, Starter, or Website.",
+      text: "Available as a Web Sprint — from $5,000. Landing Page, Starter, or Website.",
       links: [
         { label: "See Web Sprint", href: "/sprints/web-sprint/" },
         { label: "Brand + Web", href: "/sprints/brand-web/" },
