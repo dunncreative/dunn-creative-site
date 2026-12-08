@@ -1,17 +1,42 @@
 ---
-import { footerLinks, site } from "../data/site";
+import { footerLinks, nav, site } from "../data/site";
 ---
 
-<footer class="site-footer">
-  <div class="container site-footer__inner">
-    <div>
-      <p class="footer-line">{site.footerLine}</p>
+<footer class="afoot">
+  <div class="a-wrap">
+    <div class="a-foot-grid">
+      <div>
+        <img
+          class="a-foot-logo"
+          src="/brand/dunn-creative-logo.png"
+          alt="Dunn Creative"
+          width="59"
+          height="28"
+          loading="lazy"
+        />
+        <p class="footer-line">{site.footerLine}</p>
+      </div>
+      <nav aria-labelledby="foot-pages">
+        <h2 id="foot-pages">Pages</h2>
+        <ul>
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <nav aria-labelledby="foot-more">
+        <h2 id="foot-more">More</h2>
+        <ul>
+          {footerLinks.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        </ul>
+      </nav>
+      <div>
+        <h2>Contact</h2>
+        <ul>
+          <li><a href="/contact/">Let’s talk</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="a-foot-base">
       <p class="footer-copy">&copy; 2026 {site.name}</p>
     </div>
-    <nav aria-label="Footer">
-      <ul>
-        {footerLinks.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-      </ul>
-    </nav>
   </div>
 </footer>

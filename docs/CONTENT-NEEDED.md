@@ -119,3 +119,10 @@ lorem ipsum. **All placeholders and lorem ipsum must be replaced before launch.*
 - **The name of the AI assistant was removed from the site.** The Web handoff note is now “Systems and files are handed over so you or
   your team can extend later.”
 - “Start with a call” is confirmed as the primary CTA.
+
+## Reference design (Freeman, Dec 8, 2026)
+
+- Layout, styles, header and nav pattern follow the reference site; see `docs/DESIGN-SYSTEM.md`.
+  Only the Dunn Creative logo, favicon and Inter / Instrument Serif fonts were taken. No imagery or copy.
+- The logo is a PNG (the reference has no SVG). Replace it with the master SVG before launch if one exists.
+- Still placeholders: every image (grey frames), the client strip logo boxes, and Example 1–4 work.

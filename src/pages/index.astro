@@ -20,11 +20,11 @@ const steps = [
 ---
 
 <BaseLayout title={site.homeTitle} description={site.homeHeroLine} noindex>
-  <section class="hero" aria-labelledby="hero-heading">
+  <section class="hero hero--home" aria-labelledby="hero-heading">
     <div class="container">
       <h1 id="hero-heading">
         <span>{site.homeHeadline[0]}</span>
-        <span>{site.homeHeadline[1]}</span>
+        <span class="accent">{site.homeHeadline[1]}</span>
       </h1>
       <p class="lede">{site.homeHeroLine}</p>
       <p class="actions">
