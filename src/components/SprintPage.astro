@@ -19,7 +19,8 @@ import ContentSlot from "./ContentSlot.astro";
 import ImageSlot from "./ImageSlot.astro";
 import SprintCard from "./SprintCard.astro";
 import { site } from "../data/site";
-import { sprints, startHref, type Sprint } from "../data/sprints";
+import { sprints, sprintCta, startHref, type Sprint, type Tier } from "../data/sprints";
+import TierCards from "./TierCards.astro";
 
 export interface DeliverableGroup {
   title?: string;
@@ -47,6 +48,12 @@ export interface SprintPageData {
   dataLine?: string;
   /** Pages with unfilled slots are noindex. */
   noindex?: boolean;
+  /** Tier cards (Freeman, Dec 8, 2026), shown right after the hero. */
+  tiers?: { heading: string; items: Tier[]; note: string };
+  /** Which offers appear under “Other sprints” (defaults to all other sprints). */
+  otherSprints?: Sprint[];
+  /** Short “Works best when” line under the tiers / hero. */
+  worksBestWhen?: string;
 }
 
 type Props = SprintPageData;
@@ -60,10 +67,13 @@ const {
   proof,
   dataLine,
   noindex = true,
+  tiers,
+  otherSprints,
+  worksBestWhen,
 } = Astro.props;
 
-const others = sprints
-  .map((s, i) => ({ sprint: s, index: i }))
+const others = (otherSprints ?? sprints)
+  .map((s) => ({ sprint: s, index: sprints.indexOf(s) }))
   .filter(({ sprint: s }) => s.slug !== sprint.slug);
 const prefix = sprint.slug;
 const isDev = import.meta.env.DEV;
@@ -78,15 +88,35 @@ const isDev = import.meta.env.DEV;
         <h1 id="sprint-heading">{heroOutcome ?? sprint.name}</h1>
         {heroOutcome && heroOutcome !== sprint.summary && <p class="lede">{sprint.summary}</p>}
         {!heroOutcome && <p class="lede">{sprint.summary}</p>}
-        <p class="price-line">{site.priceLine}</p>
+        {
+          sprint.price ? (
+            <p class="price-line">{sprint.price}</p>
+          ) : (
+            <p class="price-line">{site.priceLine}</p>
+          )
+        }
         <p class="actions">
-          <a class="button" href={startHref(sprint.slug)}>{site.cta.sprints}</a>
-          <a href={startHref("audit")}>{site.cta.secondary}</a>
+          <a class="button" href={startHref(sprint.slug)}>{sprintCta.primary}</a>
+          <a href={startHref("audit")}>{sprintCta.secondary}</a>
         </p>
       </div>
       <ImageSlot id={`${prefix}-hero`} ratio="landscape" />
     </div>
   </section>
+
+  <!-- Tiers (Freeman, Dec 8, 2026) -->
+  {tiers && <TierCards id={`${prefix}-tiers`} heading={tiers.heading} tiers={tiers.items} note={tiers.note} />}
+
+  {
+    worksBestWhen && (
+      <section class="section works-best" aria-labelledby={`${prefix}-works-best-heading`}>
+        <div class="container">
+          <h2 id={`${prefix}-works-best-heading`} class="works-best__label">Works best when</h2>
+          <p class="works-best__text">{worksBestWhen}</p>
+        </div>
+      </section>
+    )
+  }
 
   <!-- 2. What you walk away with -->
   <section class:list={["section", { "dev-only": deliverables.length === 0 && !isDev }]} aria-labelledby="walkaway-heading">
@@ -216,7 +246,7 @@ const isDev = import.meta.env.DEV;
     <div class="container">
       <h2 id="others-heading">Other sprints</h2>
       <div class="card-grid card-grid--3">
-        {others.map(({ sprint: s, index }) => <SprintCard sprint={s} index={index} />)}
+        {others.map(({ sprint: s }, index) => <SprintCard sprint={s} number={index} />)}
       </div>
     </div>
   </section>

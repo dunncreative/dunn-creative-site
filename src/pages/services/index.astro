@@ -50,7 +50,18 @@ const faqs: { id: string; question: string; answer?: string; needs?: string }[] 
               <dl class="card-meta">
                 <div>
                   <dt>Buy it as</dt>
-                  <dd>{area.buyItAs}</dd>
+                  <dd>
+                    {area.buyUpdate ? (
+                      <>
+                        {area.buyUpdate.text}
+                        <span class="buy-links">
+                          {area.buyUpdate.links.map((l) => <a href={l.href}>{l.label}</a>)}
+                        </span>
+                      </>
+                    ) : (
+                      area.buyItAs
+                    )}
+                  </dd>
                 </div>
                 <div>
                   <dt>See it in</dt>

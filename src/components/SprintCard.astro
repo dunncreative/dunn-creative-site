@@ -1,13 +1,16 @@
 ---
-import { startHref, type Sprint } from "../data/sprints";
+import { sprintCta, startHref, type Sprint } from "../data/sprints";
 import { site } from "../data/site";
 
 interface Props {
   sprint: Sprint;
-  index: number;
+  /** Position in the grid (0-based), for the card number. */
+  number: number;
 }
-const { sprint, index } = Astro.props;
-const number = String(index + 1).padStart(2, "0");
+const { sprint, number: position } = Astro.props;
+const number = String(position + 1).padStart(2, "0");
+// Audit and Creative Retainer cards stay exactly as written (link text “Start”).
+const unchanged = sprint.slug === "audit" || sprint.slug === "creative-retainer";
 ---
 
 <article class="card sprint-card">
@@ -15,10 +18,30 @@ const number = String(index + 1).padStart(2, "0");
   <h3 class="card__title">
     {sprint.href ? <a href={sprint.href}>{sprint.name}</a> : sprint.name}
   </h3>
-  <p class="card__meta">{sprint.duration}</p>
+  <p class="card__meta">
+    {sprint.price && <span class="card__price">{sprint.price}</span>}
+    {sprint.price && <span aria-hidden="true"> · </span>}
+    {sprint.duration}
+  </p>
   <p class="card__text">{sprint.summary}</p>
-  <p class="price-line">{site.priceLine}</p>
-  <p class="card__action">
-    <a href={startHref(sprint.slug)}>Start<span class="visually-hidden"> {sprint.name}</span></a>
+  {!sprint.price && <p class="price-line">{site.priceLine}</p>}
+  <p class:list={["card__action", { "card__actions": !unchanged }]}>
+    {
+      unchanged ? (
+        <a href={startHref(sprint.slug)}>Start<span class="visually-hidden"> {sprint.name}</span></a>
+      ) : (
+        <a class="button" href={startHref(sprint.slug)}>{sprintCta.primary}<span class="visually-hidden">: {sprint.name}</span></a>
+      )
+    }
+    {
+      !unchanged && sprint.seeLabel && sprint.href && (
+        <a class="card__see" href={sprint.href}>{sprint.seeLabel}</a>
+      )
+    }
+    {
+      !unchanged && sprint.slug !== "audit" && (
+        <a class="card__audit" href={startHref("audit")}>{sprintCta.secondary}</a>
+      )
+    }
   </p>
 </article>

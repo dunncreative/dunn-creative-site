@@ -1,0 +1,52 @@
+---
+// Brand + Web: short page combining both sprints (Freeman, Dec 8, 2026).
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ClosingCTA from "../../components/ClosingCTA.astro";
+import { getSprint, sprintCta, startHref, worksBestWhen } from "../../data/sprints";
+
+const sprint = getSprint("brand-web");
+const brand = getSprint("brand-sprint");
+const web = getSprint("web-sprint");
+---
+
+<BaseLayout title={sprint.name} description={`${sprint.price} · ${sprint.duration}. ${sprint.summary}`} noindex>
+  <section class="hero sprint-hero" aria-labelledby="brand-web-heading">
+    <div class="container">
+      <p class="eyebrow">{sprint.name} · {sprint.duration}</p>
+      <h1 id="brand-web-heading">{sprint.name}</h1>
+      <p class="lede">{sprint.summary}</p>
+      <p class="price-line">{sprint.price} · {sprint.duration}</p>
+      <p class="actions">
+        <a class="button" href={startHref(sprint.slug)}>{sprintCta.primary}</a>
+        <a href={startHref("audit")}>{sprintCta.secondary}</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="brand-web-parts-heading">
+    <div class="container">
+      <h2 id="brand-web-parts-heading" class="visually-hidden">What’s included</h2>
+      <div class="card-grid card-grid--2">
+        {
+          [brand, web].map((part) => (
+            <article class="card">
+              <h3 class="card__title"><a href={part.href}>{part.name}</a></h3>
+              <p class="card__meta">{part.price} · {part.duration}</p>
+              <p class="card__text">{part.summary}</p>
+              {part.seeLabel && <p class="card__action"><a href={part.href}>{part.seeLabel}</a></p>}
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section works-best" aria-labelledby="brand-web-works-best-heading">
+    <div class="container">
+      <h2 id="brand-web-works-best-heading" class="works-best__label">Works best when</h2>
+      <p class="works-best__text">{worksBestWhen}</p>
+    </div>
+  </section>
+
+  <ClosingCTA />
+</BaseLayout>

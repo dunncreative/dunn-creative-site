@@ -83,3 +83,29 @@ lorem ipsum. **All placeholders and lorem ipsum must be replaced before launch.*
   matching locked chip is ticked where there is one (Brand Sprint → Brand Identity, Web Sprint → Web &
   Digital, Pitch Deck Sprint → Pitch deck, Film Campaign Sprint → Film & Motion, AI Workflow Sprint →
   AI for my team). Audit and Creative Retainer have no matching chip, so only the sprint select is set.
+
+## Sprint model update (Freeman, Dec 8, 2026)
+
+- `/sprints/` lists only the core offers: Audit, Brand Sprint, Web Sprint, Brand + Web, Creative Retainer.
+  Pitch Deck Sprint, Film Campaign Sprint and AI Workflow Sprint are **delisted from `/sprints/`** and from
+  the “Other sprints” sections. They stay in `src/data/sprints.ts` and in the contact Sprint dropdown, so
+  their Start links still pre-select. `/sprints/ai-workflow-sprint/` still exists. Pitch Deck Sprint and
+  Film Campaign Sprint never had detail pages (sitemap), so none were removed.
+- New routes: `/sprints/web-sprint/` (tier cards) and `/sprints/brand-web/` (short page).
+- Prices and tiers (Brand: Launch $10,000 / Full System $15,000; Web: Landing Page from $8,000 / Starter
+  from $10,000 / Website from $14,000; Brand + Web $16,000) come from Freeman’s Dec 8 notes and override
+  the locked “Fixed price, quoted on one call.” line on those cards and pages. Audit and Creative Retainer
+  still show the locked price line.
+- **Web tier inclusions are not given.** The Web tier cards show price, timeline and “Best when” only.
+  The “Best when” lines for the three Web tiers follow Freeman’s examples.
+- **“Works best when: One decision-maker and settled positioning.”** is a short line on the Brand Sprint,
+  Web Sprint and Brand + Web pages, from Freeman’s four ideas. Confirm the wording.
+- Brand + Web copy: “Full Brand Sprint followed by Web Sprint. One timeline.”
+- CTAs on updated sprint cards and sprint pages: primary “Start with a call” (→ `/contact/?interest=<slug>`),
+  secondary “Get the free Audit” (→ `/contact/?interest=audit`). Audit and Creative Retainer cards keep
+  their existing “Start” link. Home, header and the site-wide closing CTA are unchanged.
+- How-to-buy on `/services/` (Buy it as) and on the Brand Identity and Web & Digital area pages now says
+  “Available as a Brand Sprint — from $10,000. …” / “Available as a Web Sprint — from $10,000. …”, with
+  links to the sprint page and Brand + Web.
+- Brand Sprint “How it runs” still shows the earlier “Day 3 / Day 10” timeline, which no longer matches the
+  2–3 week range. Confirm or replace.

@@ -1,4 +1,5 @@
 ---
+import { sprintCta, startHref } from "../../data/sprints";
 // Area page template (Page Content Structure, section 4), nine sections in order:
 // 1 Hero (project image + promise headline) · 2 Short intro · 3 Six offer cards with
 // Includes capsules · 4 “How AI helps here” · 5 Case study · 6 How to buy it (black panel) ·
@@ -93,9 +94,26 @@ const faqSlots = [1, 2, 3, 4];
   <section class="band band--dark" aria-labelledby="buy-heading">
     <div class="container buy-panel">
       <h2 id="buy-heading">How to buy it</h2>
-      <p class="buy-panel__offer">{area.buyItAs}</p>
-      <p class="price-line">{site.priceLine}</p>
-      <p class="actions"><a class="button" href={area.buyHref}>{site.cta.sprints}</a></p>
+      {
+        area.buyUpdate ? (
+          <>
+            <p class="buy-panel__offer">{area.buyUpdate.text}</p>
+            <p class="buy-links">
+              {area.buyUpdate.links.map((l) => <a href={l.href}>{l.label}</a>)}
+            </p>
+            <p class="actions">
+              <a class="button" href={startHref(area.slug === "brand-identity" ? "brand-sprint" : "web-sprint")}>{sprintCta.primary}</a>
+              <a href={startHref("audit")}>{sprintCta.secondary}</a>
+            </p>
+          </>
+        ) : (
+          <>
+            <p class="buy-panel__offer">{area.buyItAs}</p>
+            <p class="price-line">{site.priceLine}</p>
+            <p class="actions"><a class="button" href={area.buyHref}>{site.cta.sprints}</a></p>
+          </>
+        )
+      }
     </div>
   </section>
 

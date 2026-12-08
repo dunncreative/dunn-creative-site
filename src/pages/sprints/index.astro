@@ -1,11 +1,12 @@
 ---
 // Sprints index (Page Content Structure, section 5): hero “Senior work, on a fixed date.”
-// Seven cards in locked order, each with the price line and a Start link that
-// pre-selects the contact form.
+// Core offers only (Freeman, Dec 8, 2026): Audit, Brand Sprint, Web Sprint, Brand + Web,
+// Creative Retainer. Pitch Deck, Film Campaign and AI Workflow sprints are delisted here
+// but keep their pages/routes.
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import ClosingCTA from "../../components/ClosingCTA.astro";
 import SprintCard from "../../components/SprintCard.astro";
-import { sprints } from "../../data/sprints";
+import { listedSprints } from "../../data/sprints";
 import { site } from "../../data/site";
 ---
 
@@ -20,7 +21,7 @@ import { site } from "../../data/site";
     <div class="container">
       <h2 id="offers-heading" class="visually-hidden">Sprint offers</h2>
       <div class="card-grid card-grid--3">
-        {sprints.map((sprint, index) => <SprintCard sprint={sprint} index={index} />)}
+        {listedSprints.map((sprint, index) => <SprintCard sprint={sprint} number={index} />)}
       </div>
     </div>
   </section>
