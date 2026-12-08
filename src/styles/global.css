@@ -893,3 +893,90 @@ main > article > .section:last-child {
 .proof-placeholder {
   max-width: 44em;
 }
+
+/* Sprint model update (Freeman, Dec 8, 2026): prices, tier cards, buy links */
+.card__price {
+  font-weight: 600;
+}
+
+.card__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.5rem;
+}
+
+.tier-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.tier-price {
+  margin: 0.6rem 0 0;
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+
+.tier-duration {
+  font-weight: 400;
+}
+
+.tier-badge {
+  align-self: flex-start;
+  margin: 0 0 1rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid var(--text);
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.tier-card .includes__label {
+  margin: 1.5rem 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.tier-includes {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.tier-includes li + li {
+  margin-top: 0.3rem;
+}
+
+.tier-best {
+  margin: auto 0 0;
+  padding-top: 1.5rem;
+}
+
+.tier-best__label {
+  font-weight: 500;
+}
+
+.tier-note {
+  max-width: 44rem;
+  margin: 1.75rem 0 0;
+}
+
+.buy-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.works-best__label {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.works-best__text {
+  max-width: 40rem;
+  margin: 0;
+  font-size: clamp(1.25rem, 2.2vw, 1.6rem);
+  font-weight: 300;
+  line-height: 1.3;
+}

@@ -1,0 +1,19 @@
+---
+// Web Sprint detail page, added for the tier cards (Freeman, Dec 8, 2026).
+// Same productized sprint template as the other sprint pages.
+import SprintPage from "../../components/SprintPage.astro";
+import { getSprint, listedSprints, webTiers, webTiersNote, worksBestWhen } from "../../data/sprints";
+import { projectForArea } from "../../data/projects";
+
+const sprint = getSprint("web-sprint");
+const proof = projectForArea("web-digital");
+---
+
+<SprintPage
+  sprint={sprint}
+  tiers={{ heading: "Three options", items: webTiers, note: webTiersNote }}
+  proof={{ name: proof.name, href: `/work/${proof.slug}/` }}
+  otherSprints={listedSprints}
+  worksBestWhen={worksBestWhen}
+  noindex
+/>

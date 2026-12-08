@@ -1,18 +1,21 @@
 ---
 import SprintPage from "../../components/SprintPage.astro";
-import { getSprint } from "../../data/sprints";
+import { brandTiers, brandTiersNote, getSprint, listedSprints, worksBestWhen } from "../../data/sprints";
 import { projectForArea } from "../../data/projects";
 
 const sprint = getSprint("brand-sprint");
 ---
 
-<!-- Brand Sprint: only the locked summary is available. Other template sections are content slots. -->
+<!-- Brand Sprint: tiers added per Freeman (Dec 8, 2026). Other template sections are content slots. -->
 <SprintPage
   sprint={sprint}
+  tiers={{ heading: "Two paths", items: brandTiers, note: brandTiersNote }}
   timeline={[
     { when: "Day 3", what: "Two directions" },
     { when: "Day 10", what: "Finished identity" },
   ]}
   proof={{ name: projectForArea("brand-identity").name, href: `/work/${projectForArea("brand-identity").slug}/` }}
+  otherSprints={listedSprints}
+  worksBestWhen={worksBestWhen}
   noindex
 />

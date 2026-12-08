@@ -1,0 +1,50 @@
+---
+import type { Tier } from "../data/sprints";
+
+interface Props {
+  id: string;
+  heading: string;
+  tiers: Tier[];
+  note: string;
+}
+const { id, heading, tiers, note } = Astro.props;
+---
+
+<section class="section tiers" aria-labelledby={`${id}-heading`}>
+  <div class="container">
+    <h2 id={`${id}-heading`}>{heading}</h2>
+    <div class:list={["card-grid", tiers.length === 2 ? "card-grid--2" : "card-grid--3"]}>
+      {
+        tiers.map((tier) => (
+          <article class:list={["card", "tier-card", { "tier-card--badged": tier.badge }]}>
+            {tier.badge && <p class="tier-badge">{tier.badge}</p>}
+            <h3 class="card__title">{tier.name}</h3>
+            <p class="tier-price">
+              <span>{tier.price}</span>
+              <span aria-hidden="true"> / </span>
+              <span class="tier-duration">{tier.duration}</span>
+            </p>
+            {
+              tier.includes && (
+                <>
+                  <p class="includes__label">Includes</p>
+                  <ul class="tier-includes">
+                    {tier.includes.map((item) => <li>{item}</li>)}
+                  </ul>
+                </>
+              )
+            }
+            {
+              tier.bestWhen && (
+                <p class="tier-best">
+                  <span class="tier-best__label">Best when:</span> {tier.bestWhen}
+                </p>
+              )
+            }
+          </article>
+        ))
+      }
+    </div>
+    <p class="tier-note">{note}</p>
+  </div>
+</section>

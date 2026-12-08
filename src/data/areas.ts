@@ -19,6 +19,14 @@ export interface Area {
   buyItAs: string;
   /** Where the “How to buy it” panel links. */
   buyHref: string;
+  /**
+   * Updated how-to-buy wording (Freeman, Dec 8, 2026) for Brand Identity and Web & Digital.
+   * When present it replaces the “Buy it as” value on /services/ and the “How to buy it” panel text.
+   */
+  buyUpdate?: {
+    text: string;
+    links: { label: string; href: string }[];
+  };
   howAiHelps: string;
 }
 
@@ -38,6 +46,13 @@ export const areas: Area[] = [
     ],
     buyItAs: "Brand Sprint",
     buyHref: "/sprints/brand-sprint/",
+    buyUpdate: {
+      text: "Available as a Brand Sprint — from $10,000. Two paths (Launch or Full System).",
+      links: [
+        { label: "See Brand Sprint", href: "/sprints/brand-sprint/" },
+        { label: "Brand + Web", href: "/sprints/brand-web/" },
+      ],
+    },
     howAiHelps:
       "AI speeds exploration and mockups. Final marks are drawn and decided by people.",
   },
@@ -55,7 +70,14 @@ export const areas: Area[] = [
       "Care and updates",
     ],
     buyItAs: "Web Sprint, then Care",
-    buyHref: "/sprints/",
+    buyHref: "/sprints/web-sprint/",
+    buyUpdate: {
+      text: "Available as a Web Sprint — from $5,000. Landing Page, Starter, or Website.",
+      links: [
+        { label: "See Web Sprint", href: "/sprints/web-sprint/" },
+        { label: "Brand + Web", href: "/sprints/brand-web/" },
+      ],
+    },
     howAiHelps:
       "AI drafts copy variants and runs checks. Design and build stay human.",
   },
